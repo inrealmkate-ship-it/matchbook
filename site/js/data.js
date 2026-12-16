@@ -1,0 +1,63 @@
+// All names and amounts are made up. Money is stored in cents to avoid rounding errors.
+const DATA = (() => {
+  const inv = (id, client, date, amount, extra = {}) => ({ id, client, date: `2026-${date}`, amount: Math.round(amount * 100), type: 'invoice', ...extra });
+  const invoices = [
+    inv('INV-1042', 'juniper', '12-01', 800), inv('INV-1051', 'juniper', '12-02', 500), inv('INV-1052', 'juniper', '12-02', 300),
+    inv('INV-1038', 'juniper', '11-24', 800), inv('INV-1040', 'juniper', '11-26', 800), inv('INV-1029', 'juniper', '11-18', 800),
+    inv('CN-0017', 'juniper', '12-03', -50, { type: 'credit' }),
+    inv('INV-1047', 'juniper', '11-27', 1240.5), inv('INV-1044', 'juniper', '11-28', 1000), inv('INV-1033', 'juniper', '11-20', 800),
+    inv('INV-1035', 'juniper', '11-21', 3600, { customer: 'Fernhill Dairy' }), inv('INV-1046', 'juniper', '12-05', 3600, { customer: 'Fernhill Dairy' }),
+    inv('INV-1019', 'juniper', '11-02', 850), inv('INV-1055', 'juniper', '12-04', 420, { customer: 'Alder and Finch Group' }),
+    inv('INV-1056', 'juniper', '12-03', 310, { pdf: 'missing' }),
+    inv('INV-1049', 'juniper', '12-06', 1450, { customer: 'Gullwing Marine' }), inv('INV-1050', 'juniper', '12-07', 1000, { customer: 'Gullwing Marine' }),
+    inv('INV-1030', 'juniper', '11-19', 1120), inv('INV-1027', 'juniper', '11-15', 430), inv('INV-1025', 'juniper', '11-12', 1500),
+    inv('INV-1026', 'juniper', '11-12', 800), inv('INV-1022', 'juniper', '11-08', 5940), inv('INV-1021', 'juniper', '11-05', 275.5),
+    inv('HP-201', 'harbor', '12-01', 640), inv('HP-202', 'harbor', '12-02', 1175),
+    inv('NS-88', 'northfield', '11-30', 2200), inv('NS-89', 'northfield', '12-03', 540),
+  ];
+
+  let n = 0;
+  const pay = (client, date, payer, note, amount, links = [], extra = {}) => ({
+    id: `p${++n}`, client, date: `2026-${date}`, payer, note, amount: Math.round(amount * 100),
+    links: links.map(([id, value]) => ({ id, amount: Math.round(value * 100) })),
+    status: links.length ? 'suggested' : 'check', history: [], ...extra,
+  });
+  const done = (date, payer, note, amount, links, who = 'Sam Rivera') =>
+    pay('juniper', date, payer, note, amount, links, { status: 'done', history: [{ action: 'Confirmed', who, when: '12 Dec 2026, 14:05' }] });
+  const exact = { reason: 'Same amount and invoice number in the note' };
+  const numberInNote = { reason: 'Invoice number in the note' };
+
+  const payments = [
+    pay('juniper', '12-12', 'Alder & Finch Ltd', 'Payment for invoice INV-1042, thank you', 800, [['INV-1042', 800]], exact),
+    pay('juniper', '12-12', 'Bramble Foods', 'INV-1051 INV-1052', 800, [['INV-1051', 500], ['INV-1052', 300]], { reason: 'Both invoice numbers are in the note' }),
+    pay('juniper', '12-11', 'Copperfield Cafe', 'Second part of INV-1038', 500, [['INV-1038', 500]], { reason: 'Invoice number in the note, two payments add up' }),
+    pay('juniper', '12-11', 'Larkin Books', 'Part payment INV-1040', 500, [['INV-1040', 500]], numberInNote),
+    pay('juniper', '12-11', 'Dovetail Joinery', 'INV-1029 less credit CN-0017', 750, [['INV-1029', 800], ['CN-0017', -50]], { reason: 'Invoice and credit note numbers in the note' }),
+    pay('juniper', '12-10', 'Eastgate Grocers', 'Invoice 1047', 1240.5, [['INV-1047', 1240.5]], exact),
+    pay('juniper', '12-11', 'Hollis Print', 'INV-1044 bank fee deducted', 985, [['INV-1044', 1000]], numberInNote),
+    pay('juniper', '12-10', 'Juno Studio', 'INV-1033', 850, [['INV-1033', 800]], numberInNote),
+    pay('juniper', '12-12', 'Fernhill Dairy', 'Transfer', 3600, [], { candidates: ['INV-1035', 'INV-1046'] }),
+    pay('juniper', '12-09', 'Gullwing Marine', 'Settlement for November, see remittance sent by email on Friday', 2450),
+    pay('juniper', '12-08', 'Juno Studio', 'INV-1019', 850, [], { mentions: 'INV-1019' }),
+    pay('juniper', '12-09', 'Alder & Finch Ltd', 'INV-1055', 420, [['INV-1055', 420]], numberInNote),
+    pay('juniper', '12-09', 'Meadow Florist', 'INV-1056', 310, [['INV-1056', 310]], exact),
+    pay('juniper', '12-08', 'Kestrel Supplies', 'Payment', 640),
+    pay('juniper', '12-08', 'Kestrel Supplies', 'Payment', 640),
+    pay('juniper', '12-07', 'Juniper refund', 'Refund to customer', -120), // money going out is never shown (C15)
+    done('12-09', 'Copperfield Cafe', 'First part of INV-1038', 300, [['INV-1038', 300]]),
+    done('12-05', 'Orchard Works', 'INV-1019', 850, [['INV-1019', 850]]),
+    done('12-12', 'Moss & Lane', 'INV-1030', 1120, [['INV-1030', 1120]]),
+    done('12-12', 'Nettle Studio', 'INV-1027', 430, [['INV-1027', 430]], 'Alex Kim'),
+    done('12-11', 'Orchard Works', 'INV-1025 INV-1026', 2300, [['INV-1025', 1500], ['INV-1026', 800]]),
+    done('12-11', 'Pinewood Hotel', 'INV-1022', 5940, [['INV-1022', 5940]]),
+    done('12-10', 'Quill Press', 'INV-1021', 275.5, [['INV-1021', 275.5]], 'Alex Kim'),
+    pay('harbor', '12-11', 'Saltmarsh Inn', 'HP-201', 640, [['HP-201', 640]], exact),
+    pay('harbor', '12-10', 'Thistle Farm', 'HP-202', 1175, [['HP-202', 1175]], exact),
+    pay('harbor', '12-09', 'Umber Design', 'Transfer', 90),
+    pay('northfield', '12-11', 'Vale Motors', 'NS-88', 2200, [['NS-88', 2200]], exact),
+    pay('northfield', '12-08', 'Willow Pharmacy', 'NS-89 short', 520, [['NS-89', 540]], numberInNote),
+  ];
+
+  const clients = [{ id: 'juniper', name: 'Juniper Bakery' }, { id: 'harbor', name: 'Harbor Print Co' }, { id: 'northfield', name: 'Northfield Studio' }];
+  return { clients, invoices, payments };
+})();
