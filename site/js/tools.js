@@ -147,14 +147,17 @@ function drawWindow(rows) {
   $('#rows').innerHTML = gap(start) + rows.slice(start, end).map(rowHtml).join('') + gap(rows.length - end);
 }
 let longRows = null;
+drawRows = (rows) => {
+  longRows = rows.length > LONG ? rows : null;
+  if (longRows) return drawWindow(longRows);
+  $('#rows').innerHTML = rows.map(rowHtml).join('');
+};
 $('.list').addEventListener('scroll', () => { if (longRows) drawWindow(longRows); });
 
 const drawWithActions = render;
 render = () => {
   drawWithActions();
   const rows = visibleRows();
-  longRows = rows.length > LONG ? rows : null;
-  if (longRows) drawWindow(longRows);
   document.querySelectorAll('th[data-sort]').forEach((th) => {
     const on = sort?.key === th.dataset.sort;
     th.setAttribute('aria-sort', on ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none');

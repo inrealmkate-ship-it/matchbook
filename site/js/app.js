@@ -26,7 +26,14 @@ function invoiceState(i) {
 
 // Difference = payment amount minus the linked amounts.
 const difference = (p) => p.amount - p.links.reduce((sum, l) => sum + l.amount, 0);
-const isDuplicate = (p) => p.status !== 'done' && mine().some((o) => o.id !== p.id && o.status !== 'done' && o.payer === p.payer && o.amount === p.amount && o.date === p.date);
+// Count each payer + amount + date once per redraw, so long lists stay fast.
+let repeats = new Map();
+const sameKey = (p) => `${p.payer}|${p.amount}|${p.date}`;
+function countRepeats() {
+  repeats = new Map();
+  mine().filter((p) => p.status !== 'done').forEach((p) => repeats.set(sameKey(p), (repeats.get(sameKey(p)) || 0) + 1));
+}
+const isDuplicate = (p) => p.status !== 'done' && repeats.get(sameKey(p)) > 1;
 const blockedInvoice = (p) => (p.status !== 'done' && !p.links.length && p.mentions && openAmount(invoice(p.mentions)) <= 0 ? invoice(p.mentions) : null);
 
 // Default order: Suggested match first, then To check by largest amount.
@@ -131,10 +138,13 @@ function panelHtml(p) {
   return `<div class="panel-scroll">${body}</div>${panelActions(p)}`;
 }
 
+let drawRows = (rows) => { $('#rows').innerHTML = rows.map(rowHtml).join(''); };
+
 let render = () => {
+  countRepeats();
   const rows = visibleRows();
   if (!rows.some((p) => p.id === app.selected)) app.selected = rows[0]?.id ?? null;
-  $('#rows').innerHTML = rows.map(rowHtml).join('');
+  drawRows(rows);
   const done = mine().filter((p) => p.status === 'done').length;
   $('#count-todo').textContent = mine().length - done;
   $('#count-done').textContent = done;

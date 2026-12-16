@@ -155,3 +155,32 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 .compare th { color: var(--color-text-muted); font-size: var(--font-size-xs); }
 .compare .same { color: var(--color-status-done-text); font-weight: 600; }
 .compare .different { color: var(--color-status-check-text); font-weight: 600; }
+
+/* States */
+.body.no-panel { grid-template-columns: minmax(0, 1fr); }
+#list-message:not(:empty) { padding-top: var(--space-8); }
+.skeleton i { display: block; height: 12px; width: 75%; border-radius: var(--radius-badge); background: var(--color-bg-hover); }
+.back { display: none; align-self: flex-start; }
+
+/* Narrow screens: the panel opens full screen */
+@media (max-width: 1100px) {
+  .payments th:nth-child(4), .payments td:nth-child(4), .payments col:nth-child(4), .payments th:nth-child(7), .payments td:nth-child(7), .payments col:nth-child(7) { display: none; }
+  .body.expanded { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .app { padding: var(--space-3); gap: var(--space-3); }
+  .topbar { flex-wrap: wrap; }
+  .search { width: 100%; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .body:not(.expanded) .panel { display: none; }
+  body.panel-open .body:not(.expanded) .panel { display: flex; position: fixed; inset: 0; z-index: 10; border-radius: 0; }
+  .back { display: inline-flex; }
+  .toolbar { flex-wrap: wrap; justify-content: flex-start; }
+  .body.expanded { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  .viewer { min-height: 60vh; }
+  .paper { width: 100%; min-height: 0; }
+  .expanded .panel { display: flex; min-height: 90vh; }
+}
+@media (max-width: 600px) {
+  .payments th:nth-child(6), .payments td:nth-child(6), .payments col:nth-child(6) { display: none; }
+}
