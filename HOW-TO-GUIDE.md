@@ -185,3 +185,16 @@ Run these one at a time, in the project folder.
 | 7 | On GitHub: check "Files changed", then "Merge pull request" | Adds the changes to `main` |
 | 8 | `git switch main` | Moves you back to `main` |
 | 9 | `git pull` | Brings the merged changes to your computer |
+
+## Design tokens
+
+### Add a new brand
+
+1. Open `tokens.json`.
+2. Inside `"brand"`, copy the whole `"raspberry"` block and rename it.
+3. If the brand has a new color, add its shades (50, 600, 700) under `"primitive"`, `"color"`.
+4. Point the three accent values at those shades. Change corner values if wanted.
+5. Check text contrast (at least 4.5) before using the brand.
+
+Do not edit `"semantic"` for a new brand. That is the point of the layers.
+

@@ -121,3 +121,36 @@ A box for screenshots and recordings you collect on the way, for your portfolio 
 
 **.github/**
 A special folder that GitHub reads. It holds the templates for pull requests and issues. A template is a form with questions already filled in.
+
+## Design system words
+
+**Design system**
+The shared kit of colors, sizes and components used to build every screen. Like a box of Lego with fixed pieces.
+
+**Token**
+A named design value. Example: `text/muted` instead of `#65605F`.
+
+**Primitive token**
+A raw value with a plain name. Example: `crimson/600`. It says what the color is, not where to use it.
+
+**Semantic token**
+A name that says what the value is for. Example: `action/primary` points to the brand accent. Screens use only these.
+
+**Alias**
+A token that points to another token instead of holding its own value. Like a shortcut on your desktop.
+
+**Variable (Figma)**
+Figma's version of a token.
+
+**Collection (Figma)**
+A folder of variables.
+
+**Mode (Figma)**
+One version of the values in a collection. Example: a "Raspberry" mode and an "Indigo" mode. Switch the mode and the whole screen changes brand. Figma's free Starter plan allows only one mode.
+
+**Scope (Figma)**
+A limit on where a variable appears. Example: a radius variable is offered only for corner roundness.
+
+**Contrast ratio**
+How easy text is to read on its background. Normal-size text needs at least 4.5.
+
