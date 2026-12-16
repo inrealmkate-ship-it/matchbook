@@ -132,3 +132,26 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 .gap td { padding: 0; border: 0; }
 .payments tbody tr.gap { cursor: default; }
 .payments th:first-child, .payments td:first-child { text-overflow: clip; padding: 0 var(--space-2); }
+
+/* Expanded view */
+.body.expanded { grid-template-columns: minmax(0, 1fr) 592px; }
+.viewer { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-height: 0; padding: var(--space-4); background: var(--color-bg-subtle); border-radius: var(--radius-panel); }
+.zoom { display: flex; align-items: center; gap: var(--space-3); }
+.sheet { flex: 1; min-height: 0; width: 100%; overflow: auto; }
+.paper { width: 480px; min-height: 640px; margin: 0 auto; padding: var(--space-8); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); }
+.paper table { width: 100%; border-collapse: collapse; margin: var(--space-6) 0; }
+.paper th, .paper td { padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; }
+.paper th:last-child, .paper td:last-child, .paper .total { text-align: right; }
+.paper .total { font-weight: 600; }
+.paper.loading i { display: block; height: 12px; margin-bottom: var(--space-4); background: var(--color-bg-hover); border-radius: var(--radius-badge); }
+.paper.loading i:nth-child(even) { width: 70%; }
+.paper.unavailable { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2); text-align: center; }
+.nav { display: flex; align-items: center; gap: var(--space-2); }
+.nav span { flex: 1; }
+.expanded .panel-head { justify-content: flex-start; gap: var(--space-3); }
+.expanded .panel-head h3 { margin: 0; }
+.compare { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: var(--space-2) var(--space-2) var(--space-2) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; vertical-align: top; }
+.compare th { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.compare .same { color: var(--color-status-done-text); font-weight: 600; }
+.compare .different { color: var(--color-status-check-text); font-weight: 600; }
