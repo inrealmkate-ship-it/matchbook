@@ -2,13 +2,21 @@
 
 [![Open the app](https://img.shields.io/badge/Open-the_app-CB2752?style=for-the-badge)](https://inrealmkate-ship-it.github.io/matchbook/)
 
-A payment matching (reconciliation) workspace for businesses, with white-label theming and AI assistance. Concept project for learning design engineering. All data is made up.
+Matchbook matches bank payments to invoices. It is built for accounting firms that look after many client businesses, and for company finance teams.
 
-## Demo
+## What you can do
 
-Press `?` in the app for keyboard shortcuts. Data is made up and resets when you reload.
+- See what still needs attention, per client, in **To do** and **Done**
+- Check a suggested match: linked invoices, difference and the reason for the suggestion
+- Confirm, reject, add or remove invoices, undo and reopen
+- Confirm several exact matches at once
+- Decide what happens with a shortfall or an overpayment, so a difference is never accepted by accident
+- Compare a payment with its invoice side by side in the expanded view
+- Search, filter and sort, or work with the keyboard only (press `?` for shortcuts)
 
-Some situations are hard to reach by clicking. These links open them:
+The app opens with sample data. Changes reset when you reload the page.
+
+## Situations to try
 
 | Situation | Link |
 |---|---|
@@ -18,32 +26,30 @@ Some situations are hard to reach by clicking. These links open them:
 | All done | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=all-done) |
 | Offline | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=offline) |
 | Save error (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=save-error) |
-| Someone else confirmed (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=conflict) |
+| Someone else confirmed first (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=conflict) |
 | One client only | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=one-client) |
-| Loading invoice (press Expand) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=pdf-loading) |
+| Loading an invoice (press Expand) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=pdf-loading) |
 | 5,000 payments | [open](https://inrealmkate-ship-it.github.io/matchbook/?size=5000) |
 
-## Project files
+## How it is built
 
-- Learning plan: [LEARNING-PLAN.md](LEARNING-PLAN.md)
-- Case study plan: [CASE-STUDY-PLAN.md](CASE-STUDY-PLAN.md)
-- Step-by-step guide: [HOW-TO-GUIDE.md](HOW-TO-GUIDE.md)
-- Word meanings: [GLOSSARY.md](GLOSSARY.md)
-- Week guides: [weeks/](weeks/)
+- Plain HTML, CSS and JavaScript, with no frameworks
+- [Spec first](specs/work-queue.md): layout, interactions, edge cases and states
+- [Design tokens](tokens.json) for color, type, spacing and corners, turned into CSS variables by a script
+- Published to GitHub Pages on every change to `main`
 
-## Folders
-
-| Folder | Purpose |
+| Folder or file | What it holds |
 |---|---|
-| `site/` | The app code (HTML, CSS, JavaScript) |
-| `scripts/` | Turns `tokens.json` into CSS variables |
-| `tokens.json` | Design tokens shared between Figma and code |
-| `case-study-assets/` | Screenshots, recordings, numbers for the case study |
-| `.github/` | Issue and PR templates |
+| `site/` | The app |
+| `specs/` | Product specs |
+| `tokens.json` | Design tokens shared by design and code |
+| `scripts/` | Builds `site/css/tokens.css` from the tokens |
+| `.github/` | Publishing workflow, issue and pull request templates |
 
-## How we work
+## Run it on your computer
 
-1. Every change starts as an issue.
-2. Work happens on a branch. Nobody pushes to `main`.
-3. Open a pull request using the template and ask for review.
-4. Merge after approval.
+```bash
+python3 -m http.server 4173 --directory site
+```
+
+Then open http://localhost:4173.
