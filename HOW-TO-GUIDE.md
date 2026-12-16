@@ -142,3 +142,46 @@ git log --format="%h %ae %s"
 ```
 
 Shows ID, email and message.
+
+---
+
+## GitHub: put your project online
+
+A **repo** (repository) is your project folder plus its history. A **remote** is a copy that lives somewhere else.
+
+1. On github.com/new: name it, choose Public or Private, add no README, .gitignore or license.
+2. Save the online address in your project (`origin` is the usual nickname):
+
+```bash
+git remote add origin https://github.com/YOUR-NAME/matchbook.git
+```
+
+3. Upload your commits:
+
+```bash
+git push -u origin main
+```
+
+`push` = upload. `-u` remembers the pairing, so later `git push` is enough.
+
+Success looks like: `branch 'main' set up to track 'origin/main'`.
+
+Committing saves on your computer. Only pushing sends it online.
+
+## Branch and pull request
+
+Why: `main` stays clean, and changes can be checked before they join it.
+
+Run these one at a time, in the project folder.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `git switch -c work-queue-spec` | Makes a new branch and moves you to it. Uncommitted changes come with you |
+| 2 | `git add .` | Picks all changes for the next commit |
+| 3 | `git status` | Shows what was picked. Check it |
+| 4 | `git commit -m "Add work queue spec"` | Takes the snapshot, on this branch only |
+| 5 | `git push -u origin work-queue-spec` | Sends the branch to GitHub |
+| 6 | On GitHub: "Compare & pull request", then "Create pull request" | Asks to add your branch into `main` |
+| 7 | On GitHub: check "Files changed", then "Merge pull request" | Adds the changes to `main` |
+| 8 | `git switch main` | Moves you back to `main` |
+| 9 | `git pull` | Brings the merged changes to your computer |

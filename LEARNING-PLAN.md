@@ -7,16 +7,16 @@ Pace: each plan week holds two of the original weeks, so expect about 16-20 hour
 
 ## The product
 
-Story (fictional): a food wholesaler sells to 300 cafés. Cafés pay many invoices in one transfer, take money off for damaged goods and write unclear notes. Accounting software handles the easy payments. Matchbook handles the messy leftovers: what matches, why money is missing, who to ask, what happened next.
+Who it is for: accounting firms that match payments for many client businesses. Also usable by a company's own finance team. Sold as a white-label product, so each firm uses its own branding. Accounting software handles the easy payments. Matchbook handles the messy leftovers: what matches, why money is missing, who to ask, what happened next. All firms and data are fictional.
 
 Core features:
-1. Work queue of payments waiting to be matched
+1. Work queue of payments waiting to be matched, with a selector for which client business you are working on
 2. Suggested matches, each with a reason
 3. Side panel to combine, split or explain a difference
 4. Keyboard shortcuts and undo
 5. Small dashboard: matched and left
 6. AI helper: explain a match or a missing amount, draft a follow-up message, answer "who is late"
-7. White-label theming: each client company uses its own colors, corner roundness, font and logo
+7. White-label theming: each client company gets its own colors, corner roundness, font and logo. It is set up per client by configuration. There is no theme switcher in the product
 
 AI rule: AI suggests, a person decides. It never confirms a match or sends a message. The app works with AI switched off.
 
@@ -58,7 +58,7 @@ Repo rule from week 1: `main` needs 1 approval. Nobody pushes to it.
 | 5 | Old 9-10 | React components, props, state, hooks | Queue, match card and side panel components, undo | Parity review against Figma, QA issues | 4 Design to code, 7 Engineering |
 | 6 | Old 11-12 | Composition, lists, forms in React, Next.js routing and layouts | Split and combine forms, dashboard, navigation, keyboard shortcuts | Flow review | 6 Interaction, 7 Engineering |
 | 7 | Old 13-14 | Env vars, persistence (local storage), Figma variables and design tokens | Decisions survive a refresh. Tokens in two layers: base values, then meaning names (brand, surface, danger) that a theme can override | They own token files and open PRs against them | 5 System |
-| 8 | Old 15-16 | Tailwind, token mapping, building primitives | Table, Button, Badge, Side panel, Toast replace duplicates. **White-label theme switcher** with 3 client brands | They design the second and third brand as Figma variable modes | 5 System |
+| 8 | Old 15-16 | Tailwind, token mapping, building primitives | Table, Button, Badge, Side panel, Toast replace duplicates. **White-label theming**: 3 client brands set by configuration, no switcher in the product | They design the second and third brand as Figma variable modes | 5 System |
 | 9 | Old 17-18 | Storybook, accessibility, dark mode | Components shown in every theme, keyboard and screen reader support, automatic contrast checks, dark theme | They review each theme's contrast and tone | 5 System, 8 Quality |
 | 10 | Old 19-20 | CSS transitions, Motion library, backend basics, calling an AI service | Motion for match and undo. AI "Explain" and "Draft message", key kept on the server | They judge feel. Deliberate request-changes cycle | 6 Interaction, 7 Engineering |
 | 11 | Old 21-22 | Performance with long tables, Playwright, GitHub Actions | Smooth 5,000-row queue, Lighthouse before and after, CI on every PR | Review the numbers. Merges need approval and green checks | 8 Quality, 9 Workflow |
@@ -80,3 +80,19 @@ Repo rule from week 1: `main` needs 1 approval. Nobody pushes to it.
 - Record 10-second captures of each finished interaction.
 - Write a short decision note in each PR description.
 - Never use real data, screens or names from past jobs.
+
+## Spec-driven development (SDD)
+
+Every feature gets a one-page spec in `specs/` before design or code: who needs it and why, steps, all states (loading, empty, error, success), and a "Done when" checklist.
+
+Flow: spec, Figma, issue, code, pull request, check against the spec.
+
+## Helper agents (built later, weeks 9-11)
+
+| Agent | What it does | When |
+|---|---|---|
+| Design QA agent | Compares a built screen with its spec and design, checks tokens and contrast, comments on the pull request | Weeks 10-11 |
+| Theme agent | Takes a client's brand color and proposes a theme that passes contrast checks | Week 9 |
+
+These agents help the builder. They are separate from the AI helper inside Matchbook, which helps the finance user.
+Build things by hand first, so you can tell when an agent is wrong. Log every mistake in `case-study-assets/agent-log.md`.

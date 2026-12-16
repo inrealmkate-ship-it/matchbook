@@ -39,9 +39,9 @@ Git commands with explanations are in [HOW-TO-GUIDE.md](../HOW-TO-GUIDE.md). Unk
 
 Put code in `site/`. Files: `index.html`, `styles.css`.
 
-- Top bar with "Matchbook" and the fictional company name
-- Left sidebar: Queue, Matched, Dashboard
-- Middle: a `<table>` with 10 made-up payments: date, payer, note, amount, status (Unmatched, Suggested, Matched)
+- Top bar with "Matchbook" and a client selector showing a fictional client name (spec: [work queue](../specs/work-queue.md))
+- Left sidebar: Queue, Done, Dashboard
+- Middle: a `<table>` with 10 made-up payments: date, payer, note, amount, status (Suggested match, To check, Done)
 - Right panel: one selected payment, the suggested invoices, the difference, and buttons "Confirm" and "Reject" (they don't work yet, that is week 3)
 
 Rules:

@@ -1,0 +1,178 @@
+# Spec: Work queue
+
+Status: draft 3
+
+## 1. Purpose
+
+Show which payments still need attention, so the user can check and clear them quickly, verify every detail themselves, and always know how much is left.
+
+## 2. Who uses it
+
+Someone who matches payments: an accountant at a firm with many client businesses, or a finance team member at one company.
+
+## 3. Words we use
+
+| Word | Meaning |
+|---|---|
+| Payment | Money received, one line from the bank statement |
+| Invoice | A request for money that we sent |
+| Credit note | A document that lowers what the customer owes |
+| Link | A connection between a payment and an invoice, with an amount |
+| Difference | Payment amount minus the linked amounts |
+| Open amount | What is still owed on an invoice |
+
+## 4. Layout
+
+**Top bar:** product logo (client firm's brand), client selector, search.
+
+**Summary:** number and total of payments left, and how many are Suggested match and To check.
+
+**Tabs:** To do, Done. Each shows a count.
+
+**Payment list columns:** checkbox, date, payer, note, amount, status, linked invoices (for example "2 invoices").
+
+**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons, Expand button.
+
+**Expanded view** (see section 7).
+
+## 5. Statuses
+
+| Status | When | Tab |
+|---|---|---|
+| Suggested match | The system proposes links. Nobody has confirmed | To do |
+| To check | No proposal, or the user rejected it | To do |
+| Done | A person confirmed | Done |
+
+Invoices have their own state: Not paid, Partly paid, Paid, Overpaid.
+
+## 6. Interactions
+
+### List
+- Click a row: it is selected and the side panel opens.
+- Up and down arrows move the selection. The list scrolls to keep it visible.
+- Click a column header: sort by date, payer or amount. Click again to reverse.
+- Filter by status, date range and amount range. Active filters are shown and can be removed one by one.
+- Search by payer, note, amount or invoice number. "800" finds 800.00.
+- Long notes are cut with "…" and shown in full in the panel.
+
+### Default order
+Suggested match first, then To check by largest amount. A sort chosen by the user stays until they change it.
+
+### Confirm
+- Button "Confirm", or Enter.
+- If the difference is zero: confirms at once, shows a message with Undo, selects the next payment.
+- A shortfall is never accepted automatically, even under 1.00. The user can accept it with one click.
+- If the difference is not zero: does not confirm at once. The user sees the difference and chooses what happens (keep the rest open on the invoice, or give a reason).
+
+### Reject
+- Button "Reject", or Backspace (not while typing in a field).
+- The links are removed, status becomes To check, message with Undo.
+
+### Add or remove an invoice by hand
+- "Add invoice" searches the customer's open invoices. All open invoices can also be searched.
+- Each linked invoice has "Remove".
+- The difference updates immediately.
+
+### Undo and reopen
+- Undo is offered in the message and with Cmd+Z, for the latest action.
+- Anyone can reopen any Done payment later from the Done tab (there are no logins yet). This asks for confirmation.
+- History shows who confirmed, rejected or reopened, and when.
+
+### Bulk confirm
+- Select several rows with checkboxes. Only Suggested matches with zero difference can be confirmed together.
+- Before confirming, show count and total, and list any skipped rows with the reason.
+- One Undo reverses the whole group.
+
+### Keyboard
+| Key | Action |
+|---|---|
+| Up, Down | Move selection |
+| Enter | Confirm |
+| Backspace | Reject |
+| E | Expand or collapse |
+| Esc | Close expanded view, then clear search |
+| / | Go to search |
+| Cmd+Z | Undo |
+| ? | Show shortcuts |
+
+## 7. Expanded view
+
+Opens with the Expand button or E. Covers the list.
+
+- **Left:** invoice PDF with zoom, scroll and page controls. With several invoices, a switcher moves between them.
+- **Right:** payment details, all linked items, and a comparison table: amount, date, payer name, invoice number. Each row says "Same" or "Different", in words.
+- Confirm and Reject stay visible without scrolling.
+- Previous and next payment buttons, so the user can work without closing it.
+- Closing returns to the same row and scroll position.
+
+## 8. Checking a match
+
+The user can verify everything without trusting the suggestion. All linked items are listed with dates, amounts, total paid and open amount. The reason for a suggestion is written in plain words, for example "Same amount and invoice number in the note".
+
+## 9. Cases the design must cover
+
+| # | Case | What the user sees |
+|---|---|---|
+| C1 | One payment, one invoice, exact amount | Suggested match, difference 0 |
+| C2 | One payment covers 2 or more invoices (800 pays 500 + 300) | All invoices listed with a total |
+| C3 | Several payments for 1 invoice (500 + 300 pay 800) | All payments listed, "800 of 800 paid" |
+| C4 | Partial payment (only 500 of 800) | "500 of 800 paid, 300 left". Invoice stays Partly paid |
+| C5 | Small shortfall, such as a bank fee (985 for 1,000) | Difference 15, asks for a reason |
+| C6 | Overpayment (850 for 800) | "50 extra". Can stay as unused credit |
+| C7 | Credit note applies (invoice 800, credit 50, payment 750) | Credit note listed, difference 0 |
+| C8 | Two invoices with the same amount | To check, both offered as candidates, none preselected |
+| C9 | Possible duplicate payment (same payer, amount, date) | Warning on both rows |
+| C10 | Invoice already paid | Warning, cannot be linked again without reopening |
+| C11 | No matching invoice | To check, "No invoice found", with Add invoice |
+| C12 | Payer name differs from customer name | "Different" in the comparison |
+| C13 | Different currency (**later, not in version 1**) | Both currencies shown. No automatic difference, user enters the converted amount |
+| C14 | Invoice PDF missing or broken | Details still shown, message "Preview not available" |
+| C15 | Money going out or a refund | Not shown in this queue |
+| C16 | Someone else confirmed it a moment ago | Message with who and when, row refreshes, no double confirm |
+
+## 10. States
+
+| State | What the user sees |
+|---|---|
+| Loading list | Placeholder rows |
+| Loading PDF | Placeholder page, the rest stays usable |
+| All done | "Nothing left to match", link to Done |
+| No payments yet | Explains that payments appear after a bank statement is added |
+| No search or filter results | "No payments found", button to clear |
+| Load error | What went wrong, "Try again" |
+| Save error | The row returns to its old status, message with "Try again" |
+| Offline | Banner, actions are paused |
+
+## 11. Client selector
+
+- Lists client businesses with the number of payments left.
+- Switching loads that client's list and clears selection, search and filters.
+- Hidden if there is only one client.
+
+## 12. Large lists, accessibility, screen sizes
+
+- Stays smooth with 5,000 payments.
+- Everything works by keyboard. Focus is always visible.
+- Screen readers announce status changes, such as "Confirmed, 41 left".
+- Status is never shown by color alone.
+- Money is aligned to the right, with two decimals and currency. Version 1 uses euros only.
+- Desktop first. On narrow screens the panel opens full screen.
+
+## 13. Done when
+
+- [ ] A zero-difference match can be confirmed with one key press
+- [ ] A non-zero difference can never be confirmed by accident
+- [ ] Amounts and counts update immediately
+- [ ] Amount, date and name can be checked against the PDF without leaving the screen
+- [ ] Cases C1 to C16 are designed, except C13
+- [ ] All states in section 10 are designed
+
+## 14. Separate specs
+
+Drag to match, reasons for differences, dashboard, AI helper. Not planned: file upload, logins.
+
+## 15. Decisions
+
+1. No automatic acceptance of a shortfall under 1.00. It is shown, and the user accepts it with one click.
+2. Anyone can reopen a Done payment for now. History records who did it.
+3. Version 1 uses euros only. Case C13 is for later.
