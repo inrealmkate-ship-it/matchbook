@@ -32,6 +32,42 @@ Any file whose name starts with a dot, like `.gitignore`. Finder hides them to k
 **Untracked**
 Git sees the file, but is not remembering its history yet. Red in `git status`.
 
+**Commit**
+Saves a snapshot of your work on your computer. Nobody else can see it yet.
+
+**Branch**
+A separate draft of your project. You change things there without touching `main`.
+
+**main**
+The official version of your project.
+
+**Push**
+Sends your commits to GitHub, so they are online. It shares, but does not ask for anything.
+Example: you upload a draft to a shared Drive folder.
+
+**Pull request (PR)**
+A page on GitHub that asks: "Please review this branch and add it to `main`."
+Example: you message a colleague, "Can you review this before it becomes final?"
+
+**Merge**
+Saying yes: the branch is added to `main`.
+
+**Pull**
+Brings changes from GitHub to your computer.
+
+**Push shares, pull request asks.**
+
+## Spec words
+
+**Spec**
+A written description of how a feature must work, before it is designed or built.
+
+**SDD (spec-driven development)**
+Writing the spec first, then designing and building to match it.
+
+**Corner case**
+A rare or awkward situation that the design must still handle. Example: the invoice PDF is missing.
+
 ## Design and layout words
 
 **Mobile first**
