@@ -95,3 +95,50 @@ git restore --staged FILENAME
 ```
 
 Takes the file off the table. Your changes stay safe.
+
+---
+
+## More commands
+
+### Walk into a folder
+
+```bash
+cd ~/Desktop/Matchbook
+```
+
+`cd` = "change directory". `~` means your home folder. Put quotes around names with spaces.
+
+### See the exact lines that changed
+
+```bash
+git diff README.md
+```
+
+Lines starting with `-` were removed, `+` were added. Press `q` to quit the view. Run it before `git add`.
+
+### Hide your email on commits
+
+1. GitHub: Settings, Emails, tick "Keep my email addresses private". Copy the `noreply` address.
+2. Tell Git to use it in this project:
+
+```bash
+git config user.email "YOUR-NOREPLY-ADDRESS"
+```
+
+`config` = settings. Like changing the signature you put on the back of each photo.
+
+### Re-sign old snapshots (only before the first upload)
+
+```bash
+git rebase -r --root --exec "git commit --amend --no-edit --reset-author"
+```
+
+Goes through history from the first snapshot and re-signs each one. Files stay the same, snapshot IDs change. Avoid this after uploading, because others may have the old copies.
+
+### Check who signed each snapshot
+
+```bash
+git log --format="%h %ae %s"
+```
+
+Shows ID, email and message.
