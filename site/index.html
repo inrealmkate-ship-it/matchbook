@@ -26,7 +26,10 @@
 
     <main class="body">
       <section class="queue" aria-label="Payments">
-        <button class="btn client" id="client" type="button">Juniper Bakery <span aria-hidden="true">▾</span></button>
+        <div class="client-box">
+          <button class="btn client" id="client" type="button" data-action="clients" aria-haspopup="listbox" aria-expanded="false">Juniper Bakery</button>
+          <div class="menu" id="client-menu" role="listbox" aria-label="Client" hidden></div>
+        </div>
         <div class="toolbar">
           <div class="tabs" role="tablist">
             <button class="tab" role="tab" aria-selected="true" data-action="tab" data-tab="todo">To do<span class="count" id="count-todo"></span></button>
@@ -34,16 +37,17 @@
           </div>
           <div class="bulk" id="bulk" hidden><strong id="bulk-count"></strong><button class="btn btn-primary" type="button" data-action="bulk">Confirm selected</button></div>
           <div class="filters" id="filters">
-            <button class="btn btn-ghost" type="button">Status ▾</button>
-            <button class="btn btn-ghost" type="button">Date range ▾</button>
-            <button class="btn btn-ghost" type="button">Amount range ▾</button>
+            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="status" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Status <span aria-hidden="true">▾</span></button>
+            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="date" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v10.5H3zM2.5 7h11M5 2v3M11 2v3"/></svg>Date range <span aria-hidden="true">▾</span></button>
+            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="amount" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 4.2A4.8 4.8 0 0 0 4.6 8a4.8 4.8 0 0 0 7.9 3.8M2.5 6.8h6M2.5 9.2h6"/></svg>Amount range <span aria-hidden="true">▾</span></button>
           </div>
         </div>
+        <div class="chips" id="chips" hidden></div>
         <div class="list">
           <table class="payments">
-            <colgroup><col style="width:40px"><col style="width:80px"><col style="width:22%"><col><col style="width:110px"><col style="width:160px"><col style="width:110px"></colgroup>
+            <colgroup><col style="width:40px"><col style="width:80px"><col style="width:22%"><col><col style="width:110px"><col style="width:140px"><col style="width:150px"></colgroup>
             <thead>
-              <tr><th><input type="checkbox" id="check-all" aria-label="Select all"></th><th>Date</th><th>Payer</th><th>Note</th><th class="num">Amount</th><th>Status</th><th>Linked</th></tr>
+              <tr><th><input type="checkbox" id="check-all" aria-label="Select all"></th><th data-sort="date" aria-sort="none"><button type="button" data-action="sort" data-key="date">Date <span></span></button></th><th data-sort="payer" aria-sort="none"><button type="button" data-action="sort" data-key="payer">Payer <span></span></button></th><th>Note</th><th class="num" data-sort="amount" aria-sort="none"><button type="button" data-action="sort" data-key="amount">Amount <span></span></button></th><th>Status</th><th>Linked</th></tr>
             </thead>
             <tbody id="rows"></tbody>
           </table>
@@ -55,10 +59,13 @@
   </div>
   <div class="toast" id="toast" hidden></div>
   <dialog id="dialog"></dialog>
+  <div class="popover" id="popover" role="dialog" aria-label="Filter" hidden></div>
+  <button class="help" type="button" data-action="shortcuts" aria-label="Keyboard shortcuts">?</button>
   <p class="sr-only" id="live" aria-live="polite"></p>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script src="js/actions.js"></script>
+  <script src="js/tools.js"></script>
   <script>render();</script>
 </body>
 </html>
