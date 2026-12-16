@@ -1,4 +1,4 @@
-# Tally
+# Matchbook
 
 A payment matching (reconciliation) workspace for businesses, with white-label theming and AI assistance. Concept project for learning design engineering. All data is made up.
 

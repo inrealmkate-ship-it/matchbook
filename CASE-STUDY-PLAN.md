@@ -1,11 +1,11 @@
-# Case study plan: Tally
+# Case study plan: Matchbook
 
 Goal: show design and engineering together, with working links as proof.
 Working title: "Designed and built a white-label payment matching tool, with AI assistance and a themeable design system."
 
 ## Rules for the whole page
 
-- Keep 2-4 case studies in the portfolio. Tally is the main one.
+- Keep 2-4 case studies in the portfolio. Matchbook is the main one.
 - Short paragraphs, big visuals, clear headings. Reviewers skim.
 - Say clearly that the company and data are fictional.
 - Link live things: live site, GitHub, Storybook.
@@ -13,7 +13,7 @@ Working title: "Designed and built a white-label payment matching tool, with AI 
 
 ## Blocks
 
-| # | Block | What to put in for Tally |
+| # | Block | What to put in for Matchbook |
 |---|---|---|
 | 1 | Hero and summary | Short video: match a payment, then switch client brand. Role, timeline, stack, links |
 | 2 | Problem and goals | Messy payments that accounting software leaves behind. Why B2B. Goals: fewer clicks per match, accessible, rebrandable without code changes to components |

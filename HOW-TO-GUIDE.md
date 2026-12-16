@@ -9,6 +9,17 @@ Words you don't know are in [GLOSSARY.md](GLOSSARY.md).
 
 Think of Git as taking photos of your project. You can go back to any photo later.
 
+### Quick table
+
+| Command | What it does | Photo comparison |
+|---|---|---|
+| `git status` | Shows what changed. It only looks | Checking what has moved in the room |
+| `git add .` | Picks what goes into the next snapshot. Nothing is saved to history yet | Arranging things on the table |
+| `git commit -m "..."` | **Saves the snapshot**, with your label | Taking the photo and writing a caption |
+| `git log --oneline` | Shows the list of saved snapshots | Flipping through the album |
+
+If you edit a file **after** `git add` but before `git commit`, the newest edit is not in the snapshot. Run `git add` again.
+
 ### Step 1: See what changed
 
 ```bash

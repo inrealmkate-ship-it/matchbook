@@ -1,13 +1,13 @@
 # Learning plan: design engineer in 13 weeks
 
-Project: **Tally**, a payment matching (reconciliation) workspace for businesses. Working name, concept project.
+Project: **Matchbook**, a payment matching (reconciliation) workspace for businesses. Working name, concept project.
 Web only, desktop first (finance teams mostly work on laptops), then adapted for phones.
 Built solo, reviewed by a fellow designer. All data is made up (mock data). No real money.
 Pace: each plan week holds two of the original weeks, so expect about 16-20 hours a week.
 
 ## The product
 
-Story (fictional): a food wholesaler sells to 300 cafés. Cafés pay many invoices in one transfer, take money off for damaged goods and write unclear notes. Accounting software handles the easy payments. Tally handles the messy leftovers: what matches, why money is missing, who to ask, what happened next.
+Story (fictional): a food wholesaler sells to 300 cafés. Cafés pay many invoices in one transfer, take money off for damaged goods and write unclear notes. Accounting software handles the easy payments. Matchbook handles the messy leftovers: what matches, why money is missing, who to ask, what happened next.
 
 Core features:
 1. Work queue of payments waiting to be matched
@@ -49,7 +49,7 @@ Repo rule from week 1: `main` needs 1 approval. Nobody pushes to it.
 
 ## The 13 weeks
 
-| Wk | Covers | Learn | Build in Tally | With designer | Case block |
+| Wk | Covers | Learn | Build in Matchbook | With designer | Case block |
 |---|---|---|---|---|---|
 | 1 | Old 1-2 | Git, GitHub, semantic HTML (including tables), box model, flexbox, grid | Repo, README, static work queue and detail panel at laptop width | Invite them. Branch protection, issue and PR templates. They file the first design-QA issue | 2 Problem, 3 Design |
 | 2 | Old 3-4 | Responsive CSS, custom properties, type scale, Vercel deploy, review flow, merge conflicts | Tablet and phone layouts, live site | First preview review. Review swap: their PR, then yours. Deliberate conflict | 4 Design to code, 9 Workflow |

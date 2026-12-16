@@ -1,7 +1,7 @@
 # Week 1: Git, GitHub, HTML, CSS layout
 
 Covers old weeks 1-2. Budget 16-20 hours.
-Goal: a static Tally work queue with a detail panel at laptop width, in a GitHub repo, with your designer invited and a first PR merged.
+Goal: a static Matchbook work queue with a detail panel at laptop width, in a GitHub repo, with your designer invited and a first PR merged.
 
 Git commands with explanations are in [HOW-TO-GUIDE.md](../HOW-TO-GUIDE.md). Unknown words are in [GLOSSARY.md](../GLOSSARY.md).
 
@@ -39,7 +39,7 @@ Git commands with explanations are in [HOW-TO-GUIDE.md](../HOW-TO-GUIDE.md). Unk
 
 Put code in `site/`. Files: `index.html`, `styles.css`.
 
-- Top bar with "Tally" and the fictional company name
+- Top bar with "Matchbook" and the fictional company name
 - Left sidebar: Queue, Matched, Dashboard
 - Middle: a `<table>` with 10 made-up payments: date, payer, note, amount, status (Unmatched, Suggested, Matched)
 - Right panel: one selected payment, the suggested invoices, the difference, and buttons "Confirm" and "Reject" (they don't work yet, that is week 3)

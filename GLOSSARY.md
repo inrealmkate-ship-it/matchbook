@@ -51,8 +51,8 @@ Using tags that say what something is. `<button>` means "a button", `<nav>` mean
 **Web app**
 A website that behaves like an app. You open it in the browser, no store needed.
 
-**Tally**
-Our working app name. A tally is a count you keep to check that numbers add up.
+**Matchbook**
+Our working app name. A book of matches, because the app matches payments to invoices.
 
 **B2B**
 Business to business. A company pays for the product. Its employees use it.
@@ -78,7 +78,7 @@ One set of brand choices: color, corner roundness, font, logo. Switching theme c
 ## Folders
 
 **site/**
-Where the actual Tally website code will live.
+Where the actual Matchbook website code will live.
 
 **case-study-assets/**
 A box for screenshots and recordings you collect on the way, for your portfolio later.
