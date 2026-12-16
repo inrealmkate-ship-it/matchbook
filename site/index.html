@@ -51,6 +51,7 @@
             </thead>
             <tbody id="rows"></tbody>
           </table>
+          <div id="list-message"></div>
         </div>
       </section>
 
@@ -68,6 +69,7 @@
   <script src="js/actions.js"></script>
   <script src="js/tools.js"></script>
   <script src="js/expanded.js"></script>
-  <script>render();</script>
+  <script src="js/states.js"></script>
+  <script>render(); if (loadState === 'loading') setTimeout(() => { loadState = null; render(); }, 4000);</script>
 </body>
 </html>
