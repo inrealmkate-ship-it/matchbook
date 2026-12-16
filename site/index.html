@@ -22,6 +22,8 @@
       </label>
     </header>
 
+    <p class="notice" id="offline" role="status" hidden>You are offline. Actions are paused.</p>
+
     <main class="body">
       <section class="queue" aria-label="Payments">
         <button class="btn client" id="client" type="button">Juniper Bakery <span aria-hidden="true">▾</span></button>
@@ -30,6 +32,7 @@
             <button class="tab" role="tab" aria-selected="true" data-action="tab" data-tab="todo">To do<span class="count" id="count-todo"></span></button>
             <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="done">Done<span class="count" id="count-done"></span></button>
           </div>
+          <div class="bulk" id="bulk" hidden><strong id="bulk-count"></strong><button class="btn btn-primary" type="button" data-action="bulk">Confirm selected</button></div>
           <div class="filters" id="filters">
             <button class="btn btn-ghost" type="button">Status ▾</button>
             <button class="btn btn-ghost" type="button">Date range ▾</button>
@@ -40,7 +43,7 @@
           <table class="payments">
             <colgroup><col style="width:40px"><col style="width:80px"><col style="width:22%"><col><col style="width:110px"><col style="width:160px"><col style="width:110px"></colgroup>
             <thead>
-              <tr><th><span class="sr-only">Select</span></th><th>Date</th><th>Payer</th><th>Note</th><th class="num">Amount</th><th>Status</th><th>Linked</th></tr>
+              <tr><th><input type="checkbox" id="check-all" aria-label="Select all"></th><th>Date</th><th>Payer</th><th>Note</th><th class="num">Amount</th><th>Status</th><th>Linked</th></tr>
             </thead>
             <tbody id="rows"></tbody>
           </table>
@@ -50,8 +53,12 @@
       <aside class="panel" id="panel" aria-label="Payment details"></aside>
     </main>
   </div>
+  <div class="toast" id="toast" hidden></div>
+  <dialog id="dialog"></dialog>
+  <p class="sr-only" id="live" aria-live="polite"></p>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/actions.js"></script>
   <script>render();</script>
 </body>
 </html>
