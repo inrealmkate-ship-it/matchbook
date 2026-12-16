@@ -198,3 +198,13 @@ Run these one at a time, in the project folder.
 
 Do not edit `"semantic"` for a new brand. That is the point of the layers.
 
+### Change a color, corner or font
+
+`tokens.json` wins over Figma. Figma does not update by itself.
+
+1. Change the value in `tokens.json`.
+2. Ask AI to update the matching Figma variable.
+3. Commit `tokens.json`.
+
+Tried a new value in Figma first and like it? Ask AI to copy it into `tokens.json`.
+

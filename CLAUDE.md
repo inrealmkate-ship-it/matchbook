@@ -14,7 +14,7 @@ A B2B payment reconciliation web app: it matches bank payments to invoices. Whit
 - Spec first: read the spec in `specs/`, then design in Figma, then build, then check against the spec.
 - One task gets one branch and one pull request. Do not work directly on `main`.
 - Only one chat edits files at a time.
-- The owner designs the main screens. AI helps with variants, corner cases and checks.
+- AI builds the screens in Figma from the spec. The owner directs and reviews.
 - Log AI mistakes and how they were fixed in `case-study-assets/agent-log.md`.
 
 ## Decisions
@@ -23,6 +23,8 @@ A B2B payment reconciliation web app: it matches bank payments to invoices. Whit
 - No theme switcher in the product. White label is set up per client.
 - No personas in specs. Specs describe functionality, interactions and corner cases.
 - Version 1 uses euros only.
+- `tokens.json` is the source of truth for colors, corners, spacing and fonts. Change it first, then update Figma to match.
+- Fonts: Inter for text, Oswald for big headings.
 
 ## Rules
 
