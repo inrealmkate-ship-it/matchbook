@@ -1,4 +1,4 @@
-// All names and amounts are made up. Money is stored in cents to avoid rounding errors.
+// Sample data. Money is stored in cents to avoid rounding errors.
 const DATA = (() => {
   const inv = (id, client, date, amount, extra = {}) => ({ id, client, date: `2026-${date}`, amount: Math.round(amount * 100), type: 'invoice', ...extra });
   const invoices = [
@@ -14,6 +14,19 @@ const DATA = (() => {
     inv('INV-1026', 'juniper', '11-12', 800), inv('INV-1022', 'juniper', '11-08', 5940), inv('INV-1021', 'juniper', '11-05', 275.5),
     inv('HP-201', 'harbor', '12-01', 640), inv('HP-202', 'harbor', '12-02', 1175),
     inv('NS-88', 'northfield', '11-30', 2200), inv('NS-89', 'northfield', '12-03', 540),
+
+    inv('INV-1057', 'juniper', '12-04', 800), inv('INV-1058', 'juniper', '12-01', 210), inv('INV-1059', 'juniper', '12-02', 340),
+    inv('INV-1060', 'juniper', '12-03', 450), inv('INV-1061', 'juniper', '11-25', 4800),
+    inv('INV-1062', 'juniper', '12-05', 675, { customer: 'Sorrel Garden Centre' }), inv('INV-1063', 'juniper', '12-06', 1300),
+    inv('INV-1064', 'juniper', '11-22', 1200), inv('INV-1065', 'juniper', '11-23', 960),
+
+    inv('HP-203', 'harbor', '12-03', 420), inv('HP-204', 'harbor', '12-03', 380), inv('HP-205', 'harbor', '11-27', 2600),
+    inv('HP-206', 'harbor', '12-04', 750), inv('CN-21', 'harbor', '12-05', -90, { type: 'credit' }),
+    inv('HP-207', 'harbor', '12-05', 310), inv('HP-198', 'harbor', '11-20', 505), inv('HP-199', 'harbor', '11-21', 1890),
+
+    inv('NS-90', 'northfield', '12-02', 3000), inv('NS-91', 'northfield', '12-04', 660, { customer: 'Yarrow Clinic' }),
+    inv('NS-92', 'northfield', '12-05', 660, { customer: 'Yarrow Clinic' }), inv('NS-93', 'northfield', '12-06', 1480, { pdf: 'missing' }),
+    inv('NS-86', 'northfield', '11-18', 990), inv('NS-87', 'northfield', '11-24', 1350),
   ];
 
   let n = 0;
@@ -56,6 +69,40 @@ const DATA = (() => {
     pay('harbor', '12-09', 'Umber Design', 'Transfer', 90),
     pay('northfield', '12-11', 'Vale Motors', 'NS-88', 2200, [['NS-88', 2200]], exact),
     pay('northfield', '12-08', 'Willow Pharmacy', 'NS-89 short', 520, [['NS-89', 540]], numberInNote),
+
+    // More cases per client.
+    pay('juniper', '12-10', 'Rowan Cycles', 'INV-1057', 799.5, [['INV-1057', 800]], numberInNote), // shortfall under 1.00
+    pay('juniper', '12-09', 'Sage & Salt', 'INV 1058 1059 1060', 1000, [['INV-1058', 210], ['INV-1059', 340], ['INV-1060', 450]], { reason: 'All three invoice numbers are in the note' }),
+    pay('juniper', '12-10', 'Tansy Events', 'Deposit INV-1061', 1600, [['INV-1061', 1600]], numberInNote), // first third of a large invoice
+    pay('juniper', '12-09', 'R. Sorrel', 'INV-1062', 675, [['INV-1062', 675]], numberInNote), // payer differs from customer
+    pay('juniper', '12-07', 'Cash desk', 'Cash deposit', 186.4),
+    pay('juniper', '12-08', 'Linden Studio', 'INV-1063', 1300, [], { history: [{ action: 'Rejected', who: 'Alex Kim', when: '11 Dec 2026, 09:20' }] }),
+    pay('juniper', '12-04', 'Hazel Bistro', 'INV-1064 less bank fee', 1185, [['INV-1064', 1185]], {
+      status: 'done', writeOff: { id: 'INV-1064', amount: 1500 }, history: [{ action: 'Confirmed', who: 'Alex Kim', when: '11 Dec 2026, 16:40' }],
+    }),
+    pay('juniper', '12-03', 'Ivy Interiors', 'INV-1065', 960, [['INV-1065', 960]], {
+      status: 'done', history: [
+        { action: 'Confirmed', who: 'Sam Rivera', when: '10 Dec 2026, 11:15' },
+        { action: 'Reopened', who: 'Sam Rivera', when: '10 Dec 2026, 11:02' },
+        { action: 'Confirmed', who: 'Alex Kim', when: '9 Dec 2026, 17:30' },
+      ],
+    }),
+
+    pay('harbor', '12-11', 'Bayleaf Catering', 'HP-203 HP-204', 800, [['HP-203', 420], ['HP-204', 380]], { reason: 'Both invoice numbers are in the note' }),
+    pay('harbor', '12-10', 'Cedar Gallery', 'Instalment HP-205', 1000, [['HP-205', 1000]], numberInNote),
+    pay('harbor', '12-09', 'Damson Books', 'HP-206 minus CN-21', 660, [['HP-206', 750], ['CN-21', -90]], { reason: 'Invoice and credit note numbers in the note' }),
+    pay('harbor', '12-09', 'Elder Yoga', 'HP-207', 350, [['HP-207', 310]], numberInNote),
+    pay('harbor', '12-08', 'Fennel Deli', 'Order', 128),
+    pay('harbor', '12-08', 'Fennel Deli', 'Order', 128), // possible duplicate
+    pay('harbor', '12-04', 'Ginkgo Travel', 'HP-198', 505, [['HP-198', 505]], { status: 'done', history: [{ action: 'Confirmed', who: 'Sam Rivera', when: '8 Dec 2026, 10:12' }] }),
+    pay('harbor', '12-03', 'Heather Homes', 'HP-199', 1890, [['HP-199', 1890]], { status: 'done', history: [{ action: 'Confirmed', who: 'Alex Kim', when: '8 Dec 2026, 10:30' }] }),
+
+    pay('northfield', '12-10', 'Xylem Architects', 'First half NS-90', 1500, [['NS-90', 1500]], numberInNote),
+    pay('northfield', '12-10', 'Yarrow Clinic', 'Consulting fee', 660, [], { candidates: ['NS-91', 'NS-92'] }),
+    pay('northfield', '12-09', 'Zinnia Labs', 'NS-93', 1480, [['NS-93', 1480]], exact), // no invoice preview
+    pay('northfield', '12-08', 'Aster Foundation', 'NS-86', 990, [], { mentions: 'NS-86' }), // invoice already paid
+    pay('northfield', '12-02', 'Aster Foundation', 'NS-86', 990, [['NS-86', 990]], { status: 'done', history: [{ action: 'Confirmed', who: 'Sam Rivera', when: '5 Dec 2026, 09:05' }] }),
+    pay('northfield', '12-03', 'Borage Events', 'NS-87', 1350, [['NS-87', 1350]], { status: 'done', history: [{ action: 'Confirmed', who: 'Alex Kim', when: '5 Dec 2026, 09:18' }] }),
   ];
 
   const clients = [{ id: 'juniper', name: 'Juniper Bakery' }, { id: 'harbor', name: 'Harbor Print Co' }, { id: 'northfield', name: 'Northfield Studio' }];

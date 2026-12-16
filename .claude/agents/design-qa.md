@@ -12,7 +12,7 @@ The request gives the Figma link (or file key and node IDs), the cases or states
 
 ## Steps
 
-1. Read `specs/work-queue.md`, `CLAUDE.md` and `tokens.json`.
+1. Read `specs/work-queue.md` and `tokens.json` (and `CLAUDE.md` if present).
 2. Look at every frame in scope with a screenshot. Use metadata for layer names and sizes, and variable definitions for colors and spacing.
 3. Check:
    - every spec rule and case in scope (quote the section or case number)
@@ -31,7 +31,7 @@ The request gives the Figma link (or file key and node IDs), the cases or states
 
 ## Report
 
-Use short plain English; the reader is a designer new to code. Skip empty sections.
+Use short plain English and explain technical terms. Skip empty sections.
 
 **Fix** (breaks the spec): table of frame, spec reference, problem, suggested fix, severity (high, medium, low).
 

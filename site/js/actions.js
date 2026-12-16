@@ -1,10 +1,10 @@
 // Confirm, reject, add and remove invoices, reopen, undo, bulk confirm.
 const undoStack = [];
 const ME = 'You';
-const demo = new URLSearchParams(location.search).get('state');
-let saveShouldFail = demo === 'save-error';
-let someoneElseFirst = demo === 'conflict';
-let offline = demo === 'offline' || !navigator.onLine;
+const urlState = new URLSearchParams(location.search).get('state');
+let saveShouldFail = urlState === 'save-error';
+let someoneElseFirst = urlState === 'conflict';
+let offline = urlState === 'offline' || !navigator.onLine;
 
 const now = () => new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const leftCount = () => mine().filter((p) => p.status !== 'done').length;

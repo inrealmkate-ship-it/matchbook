@@ -5,7 +5,7 @@ let listScroll = 0;
 let pdfReady = false;
 
 function paperHtml(i) {
-  if (demo === 'pdf-loading' || !pdfReady) return `<div class="paper loading" aria-label="Loading preview">${'<i></i>'.repeat(6)}</div>`;
+  if (urlState === 'pdf-loading' || !pdfReady) return `<div class="paper loading" aria-label="Loading preview">${'<i></i>'.repeat(6)}</div>`;
   if (!i || i.pdf === 'missing') return '<div class="paper unavailable"><strong>Preview not available</strong><span class="muted">The details on the right are still correct.</span></div>';
   const client = DATA.clients.find((c) => c.id === i.client).name;
   const p = paymentsFor(i.id)[0] || payment(app.selected);

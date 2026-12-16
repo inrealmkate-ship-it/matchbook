@@ -4,7 +4,7 @@
 
 ## Why
 
-<!-- The decision behind it. This becomes case study text. -->
+<!-- The decision behind it. -->
 
 Closes #
 

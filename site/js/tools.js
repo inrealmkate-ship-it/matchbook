@@ -90,7 +90,7 @@ ACTIONS['pick-day'] = (el) => {
 };
 ACTIONS.month = (el) => { calendarMonth = Math.min(11, Math.max(0, calendarMonth + Number(el.dataset.step))); drawPopover(); };
 ACTIONS.quick = (el) => {
-  // The demo data is from December 2026, so "today" is fixed at 16 December.
+  // The sample data is from December 2026, so "today" is fixed at 16 December.
   const range = { month: ['2026-12-01', '2026-12-31'], last: ['2026-11-01', '2026-11-30'], 30: ['2026-11-17', '2026-12-16'] }[el.dataset.range];
   [draft.from, draft.to] = range;
   calendarMonth = Number(range[0].slice(5, 7)) - 1;
@@ -172,7 +172,7 @@ render = () => {
   $('[data-filter="status"]').hidden = app.tab === 'done';
   const client = DATA.clients.find((c) => c.id === app.client);
   $('#client').innerHTML = `${client.name} <span aria-hidden="true">▾</span>`;
-  $('#client').hidden = demo === 'one-client';
+  $('#client').hidden = urlState === 'one-client';
   $('#client-menu').innerHTML = DATA.clients.map((c) => `<button role="option" aria-selected="${c.id === app.client}" data-action="pick-client" data-id="${c.id}"><span>${c.name}</span><span class="muted small">${clientLeft(c.id)} left ${c.id === app.client ? '✓' : ''}</span></button>`).join('');
 };
 
@@ -214,7 +214,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === '?') ACTIONS.shortcuts();
 });
 
-// ?size=5000 fills the list with made-up copies, to check that it stays smooth.
+// ?size=5000 fills the list with copies of payments, to check that it stays smooth.
 const size = Math.min(5000, Number(new URLSearchParams(location.search).get('size')) || 0);
 if (size) {
   const base = DATA.payments.filter((p) => p.client === 'juniper' && p.status !== 'done' && p.amount > 0);

@@ -1,8 +1,8 @@
 // Loading, empty and error states, plus the narrow screen.
-let loadState = ['loading', 'load-error'].includes(demo) ? demo : null;
-if (demo === 'empty') DATA.payments.length = 0;
-if (demo === 'all-done') DATA.payments.forEach((p) => { p.status = 'done'; });
-if (demo === 'empty' || demo === 'all-done') app.selected = null;
+let loadState = ['loading', 'load-error'].includes(urlState) ? urlState : null;
+if (urlState === 'empty') DATA.payments.length = 0;
+if (urlState === 'all-done') DATA.payments.forEach((p) => { p.status = 'done'; });
+if (urlState === 'empty' || urlState === 'all-done') app.selected = null;
 app.narrowOpen = false;
 
 const emptyHtml = (title, text, button = '') => `<div class="empty"><h3>${title}</h3><p class="muted">${text}</p>${button}</div>`;
