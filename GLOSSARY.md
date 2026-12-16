@@ -32,10 +32,53 @@ Any file whose name starts with a dot, like `.gitignore`. Finder hides them to k
 **Untracked**
 Git sees the file, but is not remembering its history yet. Red in `git status`.
 
+## Design and layout words
+
+**Mobile first**
+Design and build for a phone screen first, then add changes for bigger screens. Like packing for a small suitcase first: you keep only what matters, then add extras when there is room.
+
+**Viewport**
+The visible area of the page in the browser window. On a phone it is narrow. The line `<meta name="viewport" ...>` tells the phone to show the page at its real width, not shrunk down.
+
+**Tap target**
+Anything you can tap, like a button or link. It should be at least about 44px tall so a thumb can hit it without missing.
+
+**Semantic HTML**
+Using tags that say what something is. `<button>` means "a button", `<nav>` means "navigation". A plain `<div>` says nothing. Screen readers and search engines use these meanings.
+
+## App words
+
+**Web app**
+A website that behaves like an app. You open it in the browser, no store needed.
+
+**Tally**
+Our working app name. A tally is a count you keep to check that numbers add up.
+
+**B2B**
+Business to business. A company pays for the product. Its employees use it.
+
+**SaaS**
+Software as a service. You use it online and pay a regular fee.
+
+**Reconciliation**
+Checking that two records of the same money agree, for example matching bank payments to invoices.
+
+**Invoice**
+A bill sent to a customer.
+
+**Mock data**
+Made-up data used for building and testing.
+
+**White label**
+One product that each client company can dress in its own brand. Like the same plain mug printed with different logos.
+
+**Theme**
+One set of brand choices: color, corner roundness, font, logo. Switching theme changes the look, not how things work.
+
 ## Folders
 
 **site/**
-Where the actual Shelf website code will live.
+Where the actual Tally website code will live.
 
 **case-study-assets/**
 A box for screenshots and recordings you collect on the way, for your portfolio later.
