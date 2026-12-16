@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 3
+Status: draft 4
 
 ## 1. Purpose
 
@@ -23,15 +23,17 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 ## 4. Layout
 
-**Top bar:** product logo (client firm's brand), client selector, search.
+**Top bar:** product logo (client firm's brand) on the left, search in the top right corner.
 
-**Summary:** number and total of payments left, and how many are Suggested match and To check.
+**Client selector:** below the top bar, directly above the tabs.
 
-**Tabs:** To do, Done. Each shows a count.
+**Tabs:** To do, Done. Each shows a count. They look like tabs (underline on the selected one), not like buttons.
+
+**Filters:** top right above the list: Status, Date range, Amount range. Quiet buttons with no border or background. Each has an icon and an arrow to show that it opens.
 
 **Payment list columns:** checkbox, date, payer, note, amount, status, linked invoices (for example "2 invoices").
 
-**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons, Expand button.
+**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons, Expand button (with an icon).
 
 **Expanded view** (see section 7).
 
@@ -52,6 +54,10 @@ Invoices have their own state: Not paid, Partly paid, Paid, Overpaid.
 - Up and down arrows move the selection. The list scrolls to keep it visible.
 - Click a column header: sort by date, payer or amount. Click again to reverse.
 - Filter by status, date range and amount range. Active filters are shown and can be removed one by one.
+  - Status: a list with checkboxes.
+  - Date range: a calendar. Pick a start and an end day, or a quick range (This month, Last month, Last 30 days).
+  - Amount range: "From" and "To" fields.
+  - Each has "Apply" and "Clear".
 - Search by payer, note, amount or invoice number. "800" finds 800.00.
 - Long notes are cut with "…" and shown in full in the panel.
 
@@ -99,7 +105,7 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 
 Opens with the Expand button or E. Covers the list.
 
-- **Left:** invoice PDF with zoom, scroll and page controls. With several invoices, a switcher moves between them.
+- **Left:** invoice PDF with zoom and scroll. No page switcher: a long invoice scrolls. With several invoices, tabs move between them.
 - **Right:** payment details, all linked items, and a comparison table: amount, date, payer name, invoice number. Each row says "Same" or "Different", in words.
 - Confirm and Reject stay visible without scrolling.
 - Previous and next payment buttons, so the user can work without closing it.
@@ -122,7 +128,7 @@ The user can verify everything without trusting the suggestion. All linked items
 | C7 | Credit note applies (invoice 800, credit 50, payment 750) | Credit note listed, difference 0 |
 | C8 | Two invoices with the same amount | To check, both offered as candidates, none preselected |
 | C9 | Possible duplicate payment (same payer, amount, date) | Warning on both rows |
-| C10 | Invoice already paid | Warning, cannot be linked again without reopening |
+| C10 | New payment points to an invoice that is already paid | Payment stays in To do, because it still has no match. Warning; the invoice cannot be linked again without reopening |
 | C11 | No matching invoice | To check, "No invoice found", with Add invoice |
 | C12 | Payer name differs from customer name | "Different" in the comparison |
 | C13 | Different currency (**later, not in version 1**) | Both currencies shown. No automatic difference, user enters the converted amount |
