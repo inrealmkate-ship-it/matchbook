@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matchbook: work queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="logo">Larkspur Accounting</h1>
+      <label class="search">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <span class="sr-only">Search</span>
+        <input id="search" type="search" placeholder="Search payer, note, amount, invoice">
+        <kbd>/</kbd>
+      </label>
+    </header>
+
+    <main class="body">
+      <section class="queue" aria-label="Payments">
+        <button class="btn client" id="client" type="button">Juniper Bakery <span aria-hidden="true">▾</span></button>
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true">To do<span class="count">3</span></button>
+            <button class="tab" role="tab" aria-selected="false">Done<span class="count">0</span></button>
+          </div>
+          <div class="filters" id="filters">
+            <button class="btn btn-ghost" type="button">Status ▾</button>
+            <button class="btn btn-ghost" type="button">Date range ▾</button>
+            <button class="btn btn-ghost" type="button">Amount range ▾</button>
+          </div>
+        </div>
+        <div class="list">
+          <table class="payments">
+            <colgroup><col style="width:40px"><col style="width:80px"><col style="width:22%"><col><col style="width:110px"><col style="width:160px"><col style="width:110px"></colgroup>
+            <thead>
+              <tr><th><span class="sr-only">Select</span></th><th>Date</th><th>Payer</th><th>Note</th><th class="num">Amount</th><th>Status</th><th>Linked</th></tr>
+            </thead>
+            <tbody id="rows">
+              <tr aria-selected="true"><td><input type="checkbox" aria-label="Select Alder &amp; Finch Ltd"></td><td>12 Dec</td><td class="payer">Alder &amp; Finch Ltd</td><td class="muted">Payment for invoice INV-1042, thank you</td><td class="num">€800.00</td><td><span class="badge badge-suggested">Suggested match</span></td><td class="muted">1 invoice</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Bramble Foods"></td><td>12 Dec</td><td class="payer">Bramble Foods</td><td class="muted">INV-1051 INV-1052</td><td class="num">€800.00</td><td><span class="badge badge-suggested">Suggested match</span></td><td class="muted">2 invoices</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Fernhill Dairy"></td><td>12 Dec</td><td class="payer">Fernhill Dairy</td><td class="muted">Transfer</td><td class="num">€3,600.00</td><td><span class="badge badge-check">To check</span></td><td class="muted">No invoice</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="Payment details">
+        <div class="panel-scroll">
+          <div class="panel-head"><p class="amount">€800.00</p><button class="btn" type="button">Expand</button></div>
+          <h3>Alder &amp; Finch Ltd</h3>
+          <p class="muted">12 Dec 2026 · Payment for invoice INV-1042, thank you</p>
+          <p class="label">Linked invoices</p>
+          <div class="item">
+            <div class="item-row"><strong>INV-1042</strong><strong>€800.00</strong></div>
+            <p class="muted small">Issued 1 Dec · Open €800.00</p>
+            <span class="badge">Not paid</span>
+          </div>
+          <div class="difference"><div class="item-row"><strong>Difference</strong><strong>€0.00</strong></div><span class="small">Amounts match</span></div>
+          <p class="muted">Same amount and invoice number in the note</p>
+        </div>
+        <div class="actions"><button class="btn btn-primary" type="button">Confirm</button><button class="btn" type="button">Reject</button></div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

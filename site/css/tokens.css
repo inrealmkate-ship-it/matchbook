@@ -1,0 +1,46 @@
+/* Made by scripts/build-tokens.py from tokens.json. Do not edit by hand. */
+:root {
+  --font-heading: Oswald;
+  --font-body: Inter;
+  --color-bg-page: #F3F1F0;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F8F7F6;
+  --color-bg-hover: #E8E5E4;
+  --color-bg-selected: #FCEBF0;
+  --color-bg-inverse: #111011;
+  --color-text-primary: #111011;
+  --color-text-muted: #65605F;
+  --color-text-accent: #CB2752;
+  --color-text-on-accent: #FFFFFF;
+  --color-text-on-inverse: #FFFFFF;
+  --color-border-default: #E8E5E4;
+  --color-border-strong: #8A8584;
+  --color-border-focus: #CB2752;
+  --color-action-primary: #CB2752;
+  --color-action-primary-hover: #AD1F45;
+  --color-status-suggested-bg: #E9F1FD;
+  --color-status-suggested-text: #1D55B0;
+  --color-status-check-bg: #FDF2DC;
+  --color-status-check-text: #854F06;
+  --color-status-done-bg: #E6F4EC;
+  --color-status-done-text: #17663A;
+  --color-status-error-bg: #FDECEA;
+  --color-status-error-text: #B3261E;
+  --radius-badge: 8px;
+  --radius-control: 999px;
+  --radius-row: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-shell: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+}
