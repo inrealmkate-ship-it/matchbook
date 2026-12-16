@@ -27,8 +27,8 @@
         <button class="btn client" id="client" type="button">Juniper Bakery <span aria-hidden="true">▾</span></button>
         <div class="toolbar">
           <div class="tabs" role="tablist">
-            <button class="tab" role="tab" aria-selected="true">To do<span class="count">3</span></button>
-            <button class="tab" role="tab" aria-selected="false">Done<span class="count">0</span></button>
+            <button class="tab" role="tab" aria-selected="true" data-action="tab" data-tab="todo">To do<span class="count" id="count-todo"></span></button>
+            <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="done">Done<span class="count" id="count-done"></span></button>
           </div>
           <div class="filters" id="filters">
             <button class="btn btn-ghost" type="button">Status ▾</button>
@@ -42,32 +42,16 @@
             <thead>
               <tr><th><span class="sr-only">Select</span></th><th>Date</th><th>Payer</th><th>Note</th><th class="num">Amount</th><th>Status</th><th>Linked</th></tr>
             </thead>
-            <tbody id="rows">
-              <tr aria-selected="true"><td><input type="checkbox" aria-label="Select Alder &amp; Finch Ltd"></td><td>12 Dec</td><td class="payer">Alder &amp; Finch Ltd</td><td class="muted">Payment for invoice INV-1042, thank you</td><td class="num">€800.00</td><td><span class="badge badge-suggested">Suggested match</span></td><td class="muted">1 invoice</td></tr>
-              <tr><td><input type="checkbox" aria-label="Select Bramble Foods"></td><td>12 Dec</td><td class="payer">Bramble Foods</td><td class="muted">INV-1051 INV-1052</td><td class="num">€800.00</td><td><span class="badge badge-suggested">Suggested match</span></td><td class="muted">2 invoices</td></tr>
-              <tr><td><input type="checkbox" aria-label="Select Fernhill Dairy"></td><td>12 Dec</td><td class="payer">Fernhill Dairy</td><td class="muted">Transfer</td><td class="num">€3,600.00</td><td><span class="badge badge-check">To check</span></td><td class="muted">No invoice</td></tr>
-            </tbody>
+            <tbody id="rows"></tbody>
           </table>
         </div>
       </section>
 
-      <aside class="panel" id="panel" aria-label="Payment details">
-        <div class="panel-scroll">
-          <div class="panel-head"><p class="amount">€800.00</p><button class="btn" type="button">Expand</button></div>
-          <h3>Alder &amp; Finch Ltd</h3>
-          <p class="muted">12 Dec 2026 · Payment for invoice INV-1042, thank you</p>
-          <p class="label">Linked invoices</p>
-          <div class="item">
-            <div class="item-row"><strong>INV-1042</strong><strong>€800.00</strong></div>
-            <p class="muted small">Issued 1 Dec · Open €800.00</p>
-            <span class="badge">Not paid</span>
-          </div>
-          <div class="difference"><div class="item-row"><strong>Difference</strong><strong>€0.00</strong></div><span class="small">Amounts match</span></div>
-          <p class="muted">Same amount and invoice number in the note</p>
-        </div>
-        <div class="actions"><button class="btn btn-primary" type="button">Confirm</button><button class="btn" type="button">Reject</button></div>
-      </aside>
+      <aside class="panel" id="panel" aria-label="Payment details"></aside>
     </main>
   </div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>render();</script>
 </body>
 </html>
