@@ -41,7 +41,7 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 | Status | When | Tab |
 |---|---|---|
-| Suggested match | The system proposes links. Nobody has confirmed | To do |
+| Suggested match | The system proposes links, also when the amounts differ. Nobody has confirmed | To do |
 | To check | No proposal, or the user rejected it | To do |
 | Done | A person confirmed | Done |
 
