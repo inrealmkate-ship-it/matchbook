@@ -34,6 +34,13 @@ function countRepeats() {
   mine().filter((p) => p.status !== 'done').forEach((p) => repeats.set(sameKey(p), (repeats.get(sameKey(p)) || 0) + 1));
 }
 const isDuplicate = (p) => p.status !== 'done' && repeats.get(sameKey(p)) > 1;
+// Money paid above the linked invoices stays as credit for that payer.
+const extraOf = (p) => (p.status === 'done' && p.links.length ? Math.max(0, difference(p)) : 0);
+const creditFor = (payer, client) => DATA.payments.filter((p) => p.payer === payer && p.client === client).reduce((sum, p) => sum + extraOf(p), 0);
+const creditNotice = (p) => {
+  const credit = p.status === 'done' ? 0 : creditFor(p.payer, p.client);
+  return credit ? notice(`${esc(p.payer)} has ${money(credit)} unused credit from an earlier payment.`) : '';
+};
 const blockedInvoice = (p) => (p.status !== 'done' && !p.links.length && p.mentions && openAmount(invoice(p.mentions)) <= 0 ? invoice(p.mentions) : null);
 
 // Default order: Suggested match first, then To check by largest amount.
@@ -76,28 +83,33 @@ function itemHtml(p, link) {
   return `<div class="item">
     <div class="item-row"><strong>${i.id}</strong><strong>${money(i.amount)}</strong></div>
     <p class="muted small">${details}</p>
-    <div class="item-row">${i.type === 'credit' ? '<span class="badge">Credit note</span>' : stateBadge(i)}${remove}</div>
+    <div class="item-row">${i.type === 'credit' ? '<span class="badge">Credit note</span>' : p.status === 'done' ? stateBadge(i) : afterBadge(p, link)}${remove}</div>
   </div>`;
 }
 
-// "€500.00 of €800.00 paid": confirmed payments, plus this one.
+// What happens to the invoice if this payment is confirmed.
+function afterBadge(p, link) {
+  const i = invoice(link.id);
+  const first = p.links.find((l) => invoice(l.id).type === 'invoice') === link;
+  const short = first ? Math.min(0, difference(p)) : 0;
+  if (short) return `<span class="badge badge-partly">${money(-short)} short</span>`;
+  const left = i.amount - paidOn(i.id) - link.amount;
+  return left > 0 ? `<span class="badge badge-partly">Partly paid after you confirm, ${money(left)} left</span>` : '<span class="badge badge-paid">Paid after you confirm</span>';
+}
+
+// Earlier payments for the same invoices.
 function paidLines(p) {
-  const credit = p.links.filter((l) => invoice(l.id).type === 'credit').reduce((s, l) => s - l.amount, 0);
-  return p.links.filter((l) => invoice(l.id).type === 'invoice').map((link) => {
-    const i = invoice(link.id);
-    const thisOne = p.status === 'done' ? 0 : Math.min(link.amount - credit, openAmount(i));
-    const paid = paidOn(i.id) + thisOne;
-    const left = i.amount - paid - credit;
-    const earlier = paymentsFor(i.id).filter((o) => o.id !== p.id && o.status === 'done')
-      .map((o) => `<p class="muted small">Also paid by ${esc(o.payer)}, ${day(o.date)}: ${money(o.links.find((x) => x.id === i.id).amount)}</p>`).join('');
-    return `${earlier}<p><strong>${i.id}: ${money(paid)} of ${money(i.amount)} paid${left > 0 ? `, ${money(left)} left` : ''}${thisOne ? ' after you confirm' : ''}</strong></p>`;
-  }).join('');
+  return p.links.filter((l) => invoice(l.id).type === 'invoice').map((link) => paymentsFor(link.id)
+    .filter((o) => o.id !== p.id && o.status === 'done')
+    .map((o) => `<p class="muted small">${link.id} was also paid by ${esc(o.payer)}, ${day(o.date)}: ${money(o.links.find((x) => x.id === link.id).amount)}</p>`).join('')).join('');
 }
 
 function differenceHtml(p) {
   if (!p.links.length) return '';
   const d = difference(p);
-  const [kind, help] = d < 0 ? ['short', `${money(-d)} short`] : d > 0 ? ['extra', `${money(d)} extra. Can stay as unused credit`] : ['', 'Amounts match'];
+  const extra = p.status === 'done' ? `Saved as credit for ${esc(p.payer)}` : `${money(d)} extra. Saved as credit when you confirm`;
+  const same = p.writeOff ? `${money(p.writeOff.amount)} not collected: ${p.writeOff.reason.toLowerCase()}` : 'Amounts match';
+  const [kind, help] = d < 0 ? ['short', `${money(-d)} short`] : d > 0 ? ['extra', extra] : ['', same];
   return `<div class="difference ${kind}"><div class="item-row"><strong>Difference</strong><strong>${money(Math.abs(d))}</strong></div><span class="small">${help}</span></div>`;
 }
 
@@ -109,7 +121,7 @@ let panelActions = () => '';
 
 function panelHtml(p) {
   const blocked = blockedInvoice(p);
-  let body = '';
+  let body = creditNotice(p);
   if (isDuplicate(p)) body += notice('Possible duplicate: same payer, amount and date as another payment.');
   if (blocked) body += notice(`Invoice ${blocked.id} is already paid. This payment still needs a match.`);
   body += `<div class="panel-head"><p class="amount">${money(p.amount)}</p><button class="btn" data-action="expand">⤢ Expand</button></div>

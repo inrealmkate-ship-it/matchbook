@@ -78,7 +78,7 @@ const DATA = (() => {
     pay('juniper', '12-07', 'Cash desk', 'Cash deposit', 186.4),
     pay('juniper', '12-08', 'Linden Studio', 'INV-1063', 1300, [], { history: [{ action: 'Rejected', who: 'Alex Kim', when: '11 Dec 2026, 09:20' }] }),
     pay('juniper', '12-04', 'Hazel Bistro', 'INV-1064 less bank fee', 1185, [['INV-1064', 1185]], {
-      status: 'done', writeOff: { id: 'INV-1064', amount: 1500 }, history: [{ action: 'Confirmed', who: 'Alex Kim', when: '11 Dec 2026, 16:40' }],
+      status: 'done', writeOff: { id: 'INV-1064', amount: 1500, reason: 'Bank fee' }, history: [{ action: 'Confirmed', who: 'Alex Kim', when: '11 Dec 2026, 16:40' }],
     }),
     pay('juniper', '12-03', 'Ivy Interiors', 'INV-1065', 960, [['INV-1065', 960]], {
       status: 'done', history: [
