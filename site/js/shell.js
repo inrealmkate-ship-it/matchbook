@@ -3,7 +3,7 @@ app.page = ['invoices', 'clients'].includes(location.hash.slice(1)) ? location.h
 app.sheet = 1; // page of the payment table
 app.perPage = 25;
 const hiddenColumns = new Set();
-const COLUMNS = { date: 'Date', note: 'Note', status: 'Status', linked: 'Linked' };
+const COLUMNS = { date: 'Date', note: 'Note', status: 'Status', linked: 'Invoices' };
 
 // The menu button only shows on narrow screens, where the menu opens over the page.
 ACTIONS.menu = () => document.body.classList.toggle('menu-open');
@@ -74,7 +74,7 @@ document.addEventListener('mousedown', (e) => { if (!e.target.closest('.columns-
 // A cell that starts with = + - or @ could run as a formula in a spreadsheet.
 const csvCell = (value) => `"${String(value).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
 ACTIONS.export = () => {
-  const rows = [['Date', 'Payer', 'Note', 'Amount (EUR)', 'Status', 'Linked'],
+  const rows = [['Date', 'Paid by', 'Note', 'Amount (EUR)', 'Status', 'Invoices'],
     ...visibleRows().map((p) => [p.date, p.payer, p.note, (p.amount / 100).toFixed(2), STATUS[p.status], p.links.map((l) => l.id).join(' ')])];
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' }));
