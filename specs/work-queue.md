@@ -40,8 +40,8 @@ Someone who matches payments: an accountant at a firm with many client businesse
 **Side panel** (normal width): payer, date and note, then the sum, reason and action buttons.
 
 The sum is one block with all amounts in one right-hand column:
-1. **Received:** the payment amount, large.
-2. One line per invoice with the amount it still needs. "+" before a second and third invoice, "−" before a credit note.
+1. **Money received:** the payment amount, large. The label is gray.
+2. One line per invoice with the amount it still needs. A credit note amount has a minus: −€50.00. Labels are aligned on the left, amounts on the right.
 3. **Invoices total**, when there is more than one line.
 4. The result: "✓ Match" (green), "Still owed €X" (amber) or "Extra €X" (blue).
 

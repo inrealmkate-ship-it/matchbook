@@ -84,25 +84,25 @@ function dueFor(p, i) {
 }
 
 // One line of the sum. Every amount sits in the same right-hand column.
-function sumRow(sign, i, amount, action, extra = '') {
+function sumRow(i, amount, action, extra = '') {
   const before = i.type !== 'credit' && amount !== i.amount ? ` · ${money(i.amount - amount)} of ${money(i.amount)} paid before` : '';
-  return `<div class="sum-row"><span class="sign" aria-hidden="true">${sign}</span>
+  return `<div class="sum-row">
     <span><strong>${i.id}</strong><span class="muted small">${i.type === 'credit' ? 'Credit note' : 'Issued'} ${day(i.date)}${before}</span>${extra}</span>
     <span class="value"><strong>${money(amount)}</strong>${action}</span></div>`;
 }
 
-const receivedRow = (p) => `<div class="sum-row received"><span></span><span>Received</span><span class="amount">${money(p.amount)}</span></div>`;
+const receivedRow = (p) => `<div class="sum-row received"><span>Money received</span><span class="amount">${money(p.amount)}</span></div>`;
 
 // Received, then each invoice, then what is left. Readable at one glance.
 function sumHtml(p) {
-  const rows = p.links.map((link, n) => {
+  const rows = p.links.map((link) => {
     const i = invoice(link.id);
     const due = dueFor(p, i);
     const remove = p.status === 'done' ? '' : `<button class="remove" data-action="remove-link" data-invoice="${i.id}" aria-label="Remove ${i.id}">Remove</button>`;
-    return sumRow(due < 0 ? '−' : n ? '+' : '', i, Math.abs(due), remove, p.status === 'done' ? stateBadge(i) : '');
+    return sumRow(i, due, remove, p.status === 'done' ? stateBadge(i) : '');
   }).join('');
   const due = p.links.reduce((sum, l) => sum + dueFor(p, invoice(l.id)), 0);
-  const total = p.links.length > 1 ? `<div class="sum-row total"><span class="sign" aria-hidden="true">=</span><span>Invoices total</span><span class="value"><strong>${money(due)}</strong></span></div>` : '';
+  const total = p.links.length > 1 ? `<div class="sum-row total"><span>Invoices total</span><span class="value"><strong>${money(due)}</strong></span></div>` : '';
   return `<div class="sum">${receivedRow(p)}${rows}${total}${resultHtml(p, p.amount + (p.writeOff?.amount || 0) - due)}</div>`;
 }
 
@@ -153,10 +153,10 @@ function panelHtml(p) {
   if (p.links.length) {
     body += sumHtml(p) + paidLines(p);
   } else if (p.candidates) {
-    body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow('', invoice(id), openAmount(invoice(id)), addButton(id))).join('')}</div>`;
+    body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow(invoice(id), openAmount(invoice(id)), addButton(id))).join('')}</div>`;
   } else if (blocked) {
     const by = paymentsFor(blocked.id).find((o) => o.status === 'done');
-    body += `<div class="sum">${receivedRow(p)}${sumRow('', blocked, blocked.amount, '', stateBadge(blocked))}</div>
+    body += `<div class="sum">${receivedRow(p)}${sumRow(blocked, blocked.amount, '', stateBadge(blocked))}</div>
       <button class="btn btn-ghost" data-action="open-payment" data-id="${by.id}">View the payment that paid it</button>`;
   } else {
     body += `<div class="sum">${receivedRow(p)}</div><div class="empty"><h3>No invoice found</h3><p class="muted">No open invoice fits this payment.</p></div>`;
