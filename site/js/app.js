@@ -76,25 +76,55 @@ function rowHtml(p) {
   </tr>`;
 }
 
-function itemHtml(p, link) {
-  const i = invoice(link.id);
-  const remove = p.status === 'done' ? '' : `<button class="btn btn-ghost" data-action="remove-link" data-invoice="${i.id}">Remove</button>`;
-  const details = i.type === 'credit' ? `Issued ${day(i.date)}` : `Issued ${day(i.date)} · Open ${money(openAmount(i))}`;
-  return `<div class="item">
-    <div class="item-row"><strong>${i.id}</strong><strong>${money(i.amount)}</strong></div>
-    <p class="muted small">${details}</p>
-    <div class="item-row">${i.type === 'credit' ? '<span class="badge">Credit note</span>' : p.status === 'done' ? stateBadge(i) : afterBadge(p, link)}${remove}</div>
-  </div>`;
+// What an invoice still needed when this payment came in.
+function dueFor(p, i) {
+  if (p.status !== 'done') return openAmount(i);
+  const earlier = paymentsFor(i.id).filter((o) => o.status === 'done' && o.id !== p.id && o.date < p.date);
+  return i.amount - earlier.reduce((sum, o) => sum + o.links.find((l) => l.id === i.id).amount, 0);
 }
 
-// What happens to the invoice if this payment is confirmed.
-function afterBadge(p, link) {
-  const i = invoice(link.id);
-  const first = p.links.find((l) => invoice(l.id).type === 'invoice') === link;
-  const short = first ? Math.min(0, difference(p)) : 0;
-  if (short) return `<span class="badge badge-partly">${money(-short)} short</span>`;
-  const left = i.amount - paidOn(i.id) - link.amount;
-  return left > 0 ? `<span class="badge badge-partly">Partly paid after you confirm, ${money(left)} left</span>` : '<span class="badge badge-paid">Paid after you confirm</span>';
+// One line of the sum. Every amount sits in the same right-hand column.
+function sumRow(sign, i, amount, action, extra = '') {
+  const before = i.type !== 'credit' && amount !== i.amount ? ` · ${money(i.amount - amount)} of ${money(i.amount)} paid before` : '';
+  return `<div class="sum-row"><span class="sign" aria-hidden="true">${sign}</span>
+    <span><strong>${i.id}</strong><span class="muted small">${i.type === 'credit' ? 'Credit note' : 'Issued'} ${day(i.date)}${before}</span>${extra}</span>
+    <span class="value"><strong>${money(amount)}</strong>${action}</span></div>`;
+}
+
+const receivedRow = (p) => `<div class="sum-row received"><span></span><span>Received</span><span class="amount">${money(p.amount)}</span></div>`;
+
+// Received, then each invoice, then what is left. Readable at one glance.
+function sumHtml(p) {
+  const rows = p.links.map((link, n) => {
+    const i = invoice(link.id);
+    const due = dueFor(p, i);
+    const remove = p.status === 'done' ? '' : `<button class="remove" data-action="remove-link" data-invoice="${i.id}" aria-label="Remove ${i.id}">Remove</button>`;
+    return sumRow(due < 0 ? '−' : n ? '+' : '', i, Math.abs(due), remove, p.status === 'done' ? stateBadge(i) : '');
+  }).join('');
+  const due = p.links.reduce((sum, l) => sum + dueFor(p, invoice(l.id)), 0);
+  const total = p.links.length > 1 ? `<div class="sum-row total"><span class="sign" aria-hidden="true">=</span><span>Invoices total</span><span class="value"><strong>${money(due)}</strong></span></div>` : '';
+  return `<div class="sum">${receivedRow(p)}${rows}${total}${resultHtml(p, p.amount + (p.writeOff?.amount || 0) - due)}</div>`;
+}
+
+function resultHtml(p, balance) {
+  const done = p.status === 'done';
+  let kind = '', title = '✓ Match', value = '', help = '';
+  if (balance < 0) {
+    const first = p.links.find((l) => invoice(l.id).type === 'invoice');
+    kind = 'short';
+    title = done ? 'Left after this payment' : 'Still owed';
+    value = money(-balance);
+    if (!done) help = difference(p) < 0 ? 'Confirm to choose what happens' : `${first.id} stays partly paid`;
+  } else if (balance > 0) {
+    kind = 'extra';
+    title = 'Extra';
+    value = money(balance);
+    help = done ? `Saved as credit for ${esc(p.payer)}` : 'Saved as credit when you confirm';
+  } else if (p.writeOff) {
+    title = '✓ Closed';
+    help = `${money(p.writeOff.amount)} not collected: ${p.writeOff.reason.toLowerCase()}`;
+  }
+  return `<div class="difference ${kind}" role="status"><div class="item-row"><strong>${title}</strong><strong>${value}</strong></div>${help ? `<span class="small">${help}</span>` : ''}</div>`;
 }
 
 // Earlier payments for the same invoices.
@@ -102,15 +132,6 @@ function paidLines(p) {
   return p.links.filter((l) => invoice(l.id).type === 'invoice').map((link) => paymentsFor(link.id)
     .filter((o) => o.id !== p.id && o.status === 'done')
     .map((o) => `<p class="muted small">${link.id} was also paid by ${esc(o.payer)}, ${day(o.date)}: ${money(o.links.find((x) => x.id === link.id).amount)}</p>`).join('')).join('');
-}
-
-function differenceHtml(p) {
-  if (!p.links.length) return '';
-  const d = difference(p);
-  const extra = p.status === 'done' ? `Saved as credit for ${esc(p.payer)}` : `${money(d)} extra. Saved as credit when you confirm`;
-  const same = p.writeOff ? `${money(p.writeOff.amount)} not collected: ${p.writeOff.reason.toLowerCase()}` : 'Amounts match';
-  const [kind, help] = d < 0 ? ['short', `${money(-d)} short`] : d > 0 ? ['extra', extra] : ['', same];
-  return `<div class="difference ${kind}"><div class="item-row"><strong>Difference</strong><strong>${money(Math.abs(d))}</strong></div><span class="small">${help}</span></div>`;
 }
 
 const notice = (text) => `<p class="notice" role="note">${text}</p>`;
@@ -124,31 +145,24 @@ function panelHtml(p) {
   let body = creditNotice(p);
   if (isDuplicate(p)) body += notice('Possible duplicate: same payer, amount and date as another payment.');
   if (blocked) body += notice(`Invoice ${blocked.id} is already paid. This payment still needs a match.`);
-  body += `<p class="amount">${money(p.amount)}</p>
-    <h3>${esc(p.payer)}</h3><p class="muted">${longDay(p.date)} · ${esc(p.note)}</p>`;
+  body += `<div><h3>${esc(p.payer)}</h3><p class="muted">${longDay(p.date)} · ${esc(p.note)}</p></div>`;
   // The invoice can be made out to another name than the one that paid.
   const other = p.links.map((l) => invoice(l.id).customer).find((name) => name && name !== p.payer);
   if (other) body += notice(`The invoice is for ${esc(other)}, but ${esc(p.payer)} paid.`);
+  const addButton = (id) => `<button class="btn" data-action="add-link" data-invoice="${id}" aria-label="Add ${id}">Add</button>`;
   if (p.links.length) {
-    body += `<p class="label">Linked items</p>${p.links.map((l) => itemHtml(p, l)).join('')}${paidLines(p)}`;
+    body += sumHtml(p) + paidLines(p);
   } else if (p.candidates) {
-    body += `<p class="label">${p.candidates.length} possible invoices. None selected</p>` + p.candidates.map((id) => {
-      const i = invoice(id);
-      return `<div class="item"><div class="item-row"><strong>${id}</strong><strong>${money(i.amount)}</strong></div>
-        <p class="muted small">Issued ${day(i.date)} · Open ${money(openAmount(i))}</p>
-        <div class="item-row">${stateBadge(i)}<button class="btn btn-ghost" data-action="add-link" data-invoice="${id}">Add</button></div></div>`;
-    }).join('');
+    body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow('', invoice(id), openAmount(invoice(id)), addButton(id))).join('')}</div>`;
   } else if (blocked) {
     const by = paymentsFor(blocked.id).find((o) => o.status === 'done');
-    body += `<div class="item"><div class="item-row"><strong>${blocked.id}</strong><strong>${money(blocked.amount)}</strong></div>
-      <p class="muted small">Issued ${day(blocked.date)} · Open ${money(0)}</p>${stateBadge(blocked)}</div>
+    body += `<div class="sum">${receivedRow(p)}${sumRow('', blocked, blocked.amount, '', stateBadge(blocked))}</div>
       <button class="btn btn-ghost" data-action="open-payment" data-id="${by.id}">View the payment that paid it</button>`;
   } else {
-    body += '<div class="empty"><h3>No invoice found</h3><p class="muted">No open invoice fits this payment.</p></div>';
+    body += `<div class="sum">${receivedRow(p)}</div><div class="empty"><h3>No invoice found</h3><p class="muted">No open invoice fits this payment.</p></div>`;
   }
   // Only useful while part of the payment has no invoice.
   if (p.status !== 'done' && difference(p) > 0) body += '<button class="btn btn-ghost" data-action="search-invoices">＋ Add invoice</button>';
-  body += differenceHtml(p);
   if (p.reason && p.links.length) body += `<p class="muted">ⓘ ${esc(p.reason)}</p>`;
   body += historyHtml(p);
   return `<div class="panel-scroll">${body}</div>${panelActions(p)}`;
