@@ -13,8 +13,7 @@ Matchbook matches bank payments to invoices. It is built for accounting firms th
 - Confirm, reject, add or remove invoices, undo and reopen
 - Confirm several exact matches at once
 - Decide what happens with a shortfall or an overpayment, so a difference is never accepted by accident
-- Compare a payment with its invoice side by side in the expanded view
-- Browse with a side menu, table pages, a column picker and CSV export
+- Browse with a side menu, table pages and a column picker
 - Look up all invoices and clients on their own pages
 - Search, filter and sort
 - Use the mouse, or keyboard shortcuts (press `?` to see them)
@@ -33,7 +32,6 @@ The app opens with sample data. Changes reset when you reload the page.
 | Save error (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=save-error) |
 | Someone else confirmed first (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=conflict) |
 | One client only | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=one-client) |
-| Loading an invoice (press Expand) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=pdf-loading) |
 | 5,000 payments | [open](https://inrealmkate-ship-it.github.io/matchbook/?size=5000) |
 
 ## How it is built

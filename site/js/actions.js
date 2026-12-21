@@ -34,6 +34,17 @@ function dialog(title, bodyHtml, label, onOk) {
 }
 // Enter confirms a dialog from anywhere in it, except on a button.
 $('#dialog').addEventListener('keydown', (e) => {
+  // Left and right move between the buttons, up and down go back to the choices.
+  const buttons = [...$('#dialog').querySelectorAll('button[value]')];
+  if (buttons.length && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    e.preventDefault();
+    return buttons.at(e.key === 'ArrowLeft' ? 0 : -1).focus();
+  }
+  const picked = $('#dialog input:checked');
+  if (picked && e.target.closest('button') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    e.preventDefault();
+    return picked.focus();
+  }
   if (e.key !== 'Enter' || e.target.closest('button')) return;
   e.preventDefault();
   if (!e.repeat) $('#dialog [value="ok"]')?.click();
@@ -114,7 +125,7 @@ function askAboutDifference(p) {
     ${choice('owed', `Customer still owes ${amount}`, 'The invoice stays partly paid.', true)}
     <p class="label">Or do not collect it, and close the invoice. Why?</p>
     ${['Bank fee', 'Agreed discount', 'Rounding'].map((reason) => choice(reason, reason)).join('')}
-    <p class="muted small"><kbd>↑</kbd> <kbd>↓</kbd> choose · <kbd>Enter</kbd> confirm · <kbd>Esc</kbd> cancel</p>`,
+    <p class="muted small"><kbd>↑</kbd> <kbd>↓</kbd> choose · <kbd>←</kbd> <kbd>→</kbd> buttons · <kbd>Enter</kbd> confirm · <kbd>Esc</kbd> cancel</p>`,
     'Confirm', () => {
       const value = document.querySelector('[name="missing"]:checked').value;
       finishConfirm(p, (x) => (value === 'owed' ? (x.links.find((l) => invoice(l.id).type === 'invoice').amount += d) : writeOff(x, value)));
@@ -206,6 +217,13 @@ panelActions = (p) => {
   return `<div class="actions"><button class="btn btn-primary" data-action="confirm" ${none}>Confirm <kbd>Enter</kbd></button><button class="btn" data-action="reject" ${none}>Reject <kbd>⌫</kbd></button></div>`;
 };
 
+// The button that Enter will press is outlined.
+const markAction = () => document.querySelectorAll('#panel .actions [data-action]').forEach((b) => b.classList.toggle('is-next', b.dataset.action === app.action && !b.disabled));
+document.addEventListener('focusin', (e) => {
+  const action = e.target.closest('#panel .actions') && e.target.dataset.action;
+  if (action === 'confirm' || action === 'reject') { app.action = action; markAction(); }
+});
+
 // Adds the parts that only exist once actions work: search, bulk bar, offline lock.
 const drawPanelAndList = render;
 render = () => {
@@ -227,6 +245,7 @@ render = () => {
   $('#check-all').indeterminate = picked > 0 && picked < ids.length;
   $('#check-all').disabled = app.tab === 'done';
   $('#offline').hidden = !offline;
+  markAction();
   if (offline) document.querySelectorAll('[data-action="remove-link"], [data-action="add-link"], [data-action="search-invoices"], [data-action="bulk"]').forEach((b) => { b.disabled = true; });
 };
 

@@ -1,4 +1,4 @@
-// Side menu, pages, table footer with pages, columns and export.
+// Side menu, pages, table footer with pages and columns.
 app.page = ['invoices', 'clients'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'queue';
 app.sheet = 1; // page of the payment table
 app.perPage = 25;
@@ -10,7 +10,6 @@ ACTIONS.menu = () => document.body.classList.toggle('menu-open');
 ACTIONS['close-menu'] = () => document.body.classList.remove('menu-open');
 ACTIONS.go = (el) => {
   app.page = el.dataset.page;
-  app.expanded = false;
   app.mode = null;
   history.replaceState(null, '', app.page === 'queue' ? location.pathname + location.search : '#' + app.page);
   document.body.classList.remove('menu-open');
@@ -63,26 +62,13 @@ ACTIONS.sheet = (el) => {
   $('.list').scrollTop = 0;
 };
 
-/* ---------- Columns and export ---------- */
+/* ---------- Columns ---------- */
 ACTIONS.columns = () => {
   const menu = $('#columns-menu');
   menu.hidden = !menu.hidden;
   $('[data-action="columns"]').setAttribute('aria-expanded', !menu.hidden);
 };
 document.addEventListener('mousedown', (e) => { if (!e.target.closest('.columns-box')) $('#columns-menu').hidden = true; });
-
-// A cell that starts with = + - or @ could run as a formula in a spreadsheet.
-const csvCell = (value) => `"${String(value).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
-ACTIONS.export = () => {
-  const rows = [['Date', 'Paid by', 'Note', 'Amount (EUR)', 'Status', 'Invoices'],
-    ...visibleRows().map((p) => [p.date, p.payer, p.note, (p.amount / 100).toFixed(2), STATUS[p.status], p.links.map((l) => l.id).join(' ')])];
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' }));
-  link.download = `matchbook-${app.client}-${app.tab}.csv`;
-  link.click();
-  URL.revokeObjectURL(link.href);
-  toast(`Exported ${plural(rows.length - 1, 'payment')}`);
-};
 
 /* ---------- Invoices and Clients pages ---------- */
 const clientName = (id) => DATA.clients.find((c) => c.id === id).name;
@@ -114,11 +100,10 @@ const drawScreen = render;
 render = () => {
   drawScreen();
   const queue = app.page === 'queue';
-  if (!queue) { $('.body').hidden = true; $('#expanded').hidden = true; }
+  $('.body').hidden = !queue;
   $('#page-view').hidden = queue;
   $('#page-view').innerHTML = queue ? '' : app.page === 'invoices' ? invoicesHtml() : clientsHtml();
-  $('.page-head').hidden = !!app.expanded;
-  $('[data-action="export"]').hidden = !queue;
+  $('.client-box').hidden = !queue;
   $('.search').hidden = !queue;
   const title = { queue: 'Work queue', invoices: 'Invoices', clients: 'Clients' }[app.page];
   $('#page-title').textContent = title;

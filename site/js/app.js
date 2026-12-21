@@ -1,5 +1,5 @@
 // State, calculations and drawing the screen. Later files add actions on top.
-const app = { client: 'juniper', tab: 'todo', selected: 'p1', checked: new Set(), mode: null };
+const app = { client: 'juniper', tab: 'todo', selected: 'p1', checked: new Set(), mode: null, action: 'confirm' };
 const ACTIONS = {};
 
 const $ = (selector) => document.querySelector(selector);
@@ -124,8 +124,11 @@ function panelHtml(p) {
   let body = creditNotice(p);
   if (isDuplicate(p)) body += notice('Possible duplicate: same payer, amount and date as another payment.');
   if (blocked) body += notice(`Invoice ${blocked.id} is already paid. This payment still needs a match.`);
-  body += `<div class="panel-head"><p class="amount">${money(p.amount)}</p><button class="btn" data-action="expand">⤢ Expand</button></div>
+  body += `<p class="amount">${money(p.amount)}</p>
     <h3>${esc(p.payer)}</h3><p class="muted">${longDay(p.date)} · ${esc(p.note)}</p>`;
+  // The invoice can be made out to another name than the one that paid.
+  const other = p.links.map((l) => invoice(l.id).customer).find((name) => name && name !== p.payer);
+  if (other) body += notice(`The invoice is for ${esc(other)}, but ${esc(p.payer)} paid.`);
   if (p.links.length) {
     body += `<p class="label">Linked items</p>${p.links.map((l) => itemHtml(p, l)).join('')}${paidLines(p)}`;
   } else if (p.candidates) {
@@ -170,6 +173,7 @@ let render = () => {
 function select(id, focus) {
   app.selected = id;
   app.mode = null;
+  app.action = 'confirm';
   render();
   const row = document.querySelector(`tr[data-id="${id}"]`);
   row?.scrollIntoView({ block: 'nearest' });

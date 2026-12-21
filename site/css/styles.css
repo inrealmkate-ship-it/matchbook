@@ -48,7 +48,7 @@ kbd { padding: 0 var(--space-2); border: 1px solid var(--color-border-default); 
 .link { padding: 0; border: 0; background: none; color: var(--color-text-accent); font-weight: 600; text-decoration: underline; }
 
 /* Client, tabs, filters */
-.client { align-self: flex-start; width: 280px; justify-content: space-between; font-weight: 400; }
+.client { width: 260px; justify-content: space-between; font-weight: 400; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-border-default); }
 .tabs { display: flex; }
 .tab { height: 40px; padding: 0 var(--space-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--color-text-muted); }
@@ -69,7 +69,7 @@ table.payments.plain { table-layout: auto; }
 .payments td { height: 48px; border-bottom: 1px solid var(--color-border-default); line-height: 18px; }
 .payments .sub { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--color-text-muted); font-size: var(--font-size-xs); line-height: 16px; }
 .payments .num { text-align: right; font-variant-numeric: tabular-nums; }
-.payments:not(.plain) .num { padding-right: var(--space-4); }
+.payments:not(.plain) .num { padding-right: var(--space-3); }
 .payments td.num, .payments td.payer { font-weight: 600; }
 .payments tbody tr { cursor: pointer; }
 .payments.plain tbody tr { cursor: default; }
@@ -137,7 +137,8 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 #results { display: flex; flex-direction: column; gap: var(--space-2); }
 
 /* Client menu, filters, sorting */
-.client-box { position: relative; align-self: flex-start; }
+.client-box { position: relative; }
+.client-box .menu { left: auto; right: 0; }
 .menu { position: absolute; z-index: 20; top: calc(100% + 4px); width: 296px; padding: var(--space-2); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); box-shadow: 0 8px 24px rgb(0 0 0 / .15); }
 .menu button { display: flex; justify-content: space-between; width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-badge); background: none; }
 .menu button:hover { background: var(--color-bg-hover); }
@@ -166,27 +167,6 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 .payments th:first-child, .payments td:first-child { text-overflow: clip; padding: 0 var(--space-3); }
 
 /* Expanded view */
-.body.expanded { grid-template-columns: minmax(0, 1fr) 592px; }
-.viewer { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-height: 0; padding: var(--space-4); background: var(--color-bg-subtle); border-radius: var(--radius-panel); }
-.zoom { display: flex; align-items: center; gap: var(--space-3); }
-.sheet { flex: 1; min-height: 0; width: 100%; overflow: auto; }
-.paper { width: min(480px, 100%); min-height: 640px; margin: 0 auto; padding: var(--space-8); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); }
-.paper table { width: 100%; border-collapse: collapse; margin: var(--space-6) 0; }
-.paper th, .paper td { padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; }
-.paper th:last-child, .paper td:last-child, .paper .total { text-align: right; }
-.paper .total { font-weight: 600; }
-.paper.loading i { display: block; height: 12px; margin-bottom: var(--space-4); background: var(--color-bg-hover); border-radius: var(--radius-badge); }
-.paper.loading i:nth-child(even) { width: 70%; }
-.paper.unavailable { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2); text-align: center; }
-.nav { display: flex; align-items: center; gap: var(--space-2); }
-.nav span { flex: 1; }
-.expanded .panel-head { justify-content: flex-start; gap: var(--space-3); }
-.expanded .panel-head h3 { margin: 0; }
-.compare { width: 100%; border-collapse: collapse; }
-.compare th, .compare td { padding: var(--space-2) var(--space-2) var(--space-2) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; vertical-align: top; }
-.compare th { color: var(--color-text-muted); font-size: var(--font-size-xs); }
-.compare .same { color: var(--color-status-done-text); font-weight: 600; }
-.compare .different { color: var(--color-status-check-text); font-weight: 600; }
 
 /* States */
 .body.no-panel { grid-template-columns: minmax(0, 1fr); }
@@ -200,7 +180,6 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 }
 @media (max-width: 1100px) {
   .payments:not(.plain) .c-linked, .payments col.c-linked { display: none; }
-  .body.expanded { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
   .sidebar { position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 216px; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
@@ -211,14 +190,10 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
   .search { width: auto; flex: 1; min-width: 0; }
   .search kbd { display: none; }
   .body { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); }
-  .body:not(.expanded) .panel { display: none; }
-  body.panel-open .body:not(.expanded) .panel { display: flex; position: fixed; inset: 0; z-index: 10; border-radius: 0; }
+  .body .panel { display: none; }
+  body.panel-open .body .panel { display: flex; position: fixed; inset: 0; z-index: 10; border-radius: 0; }
   .back { display: inline-flex; }
   .toolbar { flex-wrap: wrap; justify-content: flex-start; }
-  .body.expanded { grid-template-columns: minmax(0, 1fr); overflow: auto; }
-  .viewer { min-height: 60vh; }
-  .paper { width: 100%; min-height: 0; }
-  .expanded .panel { display: flex; min-height: 90vh; }
   .page-view { padding: var(--space-3); overflow: auto; }
   table.payments.plain { min-width: 640px; }
 }
@@ -233,3 +208,7 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 .btn kbd { border-color: currentColor; opacity: .7; }
 .item-row .badge { white-space: normal; }
 dialog .label { margin: var(--space-3) 0 var(--space-2); }
+.actions .is-next { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .client { width: 210px; }
+}

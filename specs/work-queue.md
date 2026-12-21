@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 6
+Status: draft 7
 
 ## 1. Purpose
 
@@ -27,9 +27,9 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 **Top bar:** dark. Menu button, search, and the signed-in person's initials.
 
-**Page header:** page title on the left, primary button "Export" on the right (saves the rows now listed as a CSV file).
+**Page header:** page title on the left, client selector on the right.
 
-**Client selector and tabs:** under the page header. The selector reads "Client: name": it is the business whose bank account we are looking at. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
+**Client selector and tabs:** the selector is in the page header, tabs are under it. The selector reads "Client: name": it is the business whose bank account we are looking at. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
 
 **Table toolbar:** "Total: N items" on the left. On the right: Status, Date range, Amount range, Columns. Small soft-gray buttons with an icon.
 
@@ -37,9 +37,7 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 **Table footer:** total amount of the listed rows, then pages (previous, numbers, next), "1-10 of 21" and rows per page (10, 25, 50).
 
-**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons, Expand button (with an icon).
-
-**Expanded view** (see section 7).
+**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons. If the invoice is made out to another name than the payer, a notice says so.
 
 **Invoices and Clients pages:** simple read-only tables in the same style.
 
@@ -107,23 +105,17 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 | Up, Down | Move selection |
 | Enter | Confirm |
 | Backspace | Reject |
-| E | Expand or collapse |
-| Esc | Close expanded view, then clear search |
+| Left, Right | Move between Confirm and Reject, or between dialog buttons |
+| Esc | Clear search, close dialog |
 | / | Go to search |
 | Cmd+Z | Undo |
 | ? | Show shortcuts |
 
-Confirm and Reject buttons show their keys. In a dialog, arrows choose, Enter confirms, Esc cancels. Opening the expanded view keeps Enter as Confirm.
+Confirm and Reject buttons show their keys. The button that Enter will press is outlined; it is Confirm when a payment is selected. In a dialog, Up and Down choose, Left and Right move between buttons, Enter presses, Esc cancels.
 
 ## 7. Expanded view
 
-Opens with the Expand button or E. Covers the list.
-
-- **Left:** invoice PDF with zoom and scroll. No page switcher: a long invoice scrolls. With several invoices, tabs move between them.
-- **Right:** payment details, all linked items, and a comparison table: amount, date, name. Invoice numbers are not a row: many payers do not write them, and the reason line says when they do. Each row says its result in words: "Same" or "Different"; for the date, "After invoice" or "Before invoice".
-- Confirm and Reject stay visible without scrolling.
-- Previous and next payment buttons, so the user can work without closing it. The counter names the list, for example "Payment 1 of 18 in To do".
-- Closing returns to the same row and scroll position.
+Removed for now. It may return with real invoice documents.
 
 ## 8. Checking a match
 
@@ -144,9 +136,8 @@ The user can verify everything without trusting the suggestion. All linked items
 | C9 | Possible duplicate payment (same payer, amount, date) | Warning on both rows |
 | C10 | New payment points to an invoice that is already paid | Payment stays in To do, because it still has no match. Warning; the invoice cannot be linked again without reopening |
 | C11 | No matching invoice | To check, "No invoice found", with Add invoice |
-| C12 | Payer name differs from customer name | "Different" in the comparison |
+| C12 | Payer name differs from the name on the invoice | A notice in the side panel |
 | C13 | Different currency (**later, not in version 1**) | Both currencies shown. No automatic difference, user enters the converted amount |
-| C14 | Invoice PDF missing or broken | Details still shown, message "Preview not available" |
 | C15 | Money going out or a refund | Not shown in this queue |
 | C16 | Someone else confirmed it a moment ago | Message with who and when, row refreshes, no double confirm |
 
@@ -155,7 +146,6 @@ The user can verify everything without trusting the suggestion. All linked items
 | State | What the user sees |
 |---|---|
 | Loading list | Placeholder rows |
-| Loading PDF | Placeholder page, the rest stays usable |
 | All done | "Nothing left to match", link to Done |
 | No payments yet | Explains that payments appear after a bank statement is added |
 | No search or filter results | "No payments found", button to clear |
@@ -183,7 +173,6 @@ The user can verify everything without trusting the suggestion. All linked items
 - [ ] A zero-difference match can be confirmed with one key press
 - [ ] A non-zero difference can never be confirmed by accident
 - [ ] Amounts and counts update immediately
-- [ ] Amount, date and name can be checked against the PDF without leaving the screen
 - [ ] Cases C1 to C16 are designed, except C13
 - [ ] All states in section 10 are designed
 
