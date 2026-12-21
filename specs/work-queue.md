@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 8
+Status: draft 9
 
 ## 1. Purpose
 
@@ -86,6 +86,12 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 
 - What is saved: a written-off amount shows with its reason on the Done payment. Credit shows on the Done payment, on later payments from the same payer, and per client on the Clients page. Using credit to pay an invoice is not in version 1.
 - Each linked invoice says what will happen to it, for example "Paid after you confirm".
+
+### Feedback after Confirm and Reject
+- The next payment is selected.
+- The side panel slides up and the next one comes in from below. The buttons stay still. A dialog closes first.
+- Confirm plays a short chime. Reject is silent.
+- With "reduce motion" switched on in the system, nothing slides.
 
 ### Reject
 - Button "Reject", or Backspace (not while typing in a field).
