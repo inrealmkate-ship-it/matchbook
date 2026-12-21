@@ -103,9 +103,10 @@ function clientsHtml() {
     const payments = DATA.payments.filter((p) => p.client === c.id && p.amount > 0);
     const open = DATA.invoices.filter((i) => i.client === c.id && i.type === 'invoice' && openAmount(i) > 0);
     const done = payments.filter((p) => p.status === 'done').length;
-    return `<tr><td class="payer"><button type="button" class="link" data-action="open-client" data-id="${c.id}">${c.name}</button></td><td class="num">${payments.length - done}</td><td class="num">${done}</td><td class="num">${open.length}</td><td class="num">${money(open.reduce((s, i) => s + openAmount(i), 0))}</td></tr>`;
+    const credit = payments.reduce((s, p) => s + extraOf(p), 0);
+    return `<tr><td class="payer"><button type="button" class="link" data-action="open-client" data-id="${c.id}">${c.name}</button></td><td class="num">${payments.length - done}</td><td class="num">${done}</td><td class="num">${open.length}</td><td class="num">${money(open.reduce((s, i) => s + openAmount(i), 0))}</td><td class="num">${money(credit)}</td></tr>`;
   });
-  return tableHtml([['Client'], ['To do', 'num'], ['Done', 'num'], ['Open invoices', 'num'], ['Open amount', 'num']], rows, `${rows.length} items`);
+  return tableHtml([['Client'], ['To do', 'num'], ['Done', 'num'], ['Open invoices', 'num'], ['Open amount', 'num'], ['Customer credit', 'num']], rows, `${rows.length} items`);
 }
 
 /* ---------- Draw ---------- */

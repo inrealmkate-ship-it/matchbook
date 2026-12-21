@@ -19,14 +19,12 @@ function compareHtml(p, ids) {
   const items = ids.map(invoice);
   const total = items.reduce((s, i) => s + (p.links.find((l) => l.id === i.id)?.amount ?? i.amount), 0);
   const customer = items[0]?.customer || p.payer;
-  const inNote = items.filter((i) => p.note.toUpperCase().replace('INVOICE ', 'INV-').includes(i.id)).map((i) => i.id);
   const rows = [
     ['Amount', money(p.amount), items.length ? money(total) : '—', items.length && total === p.amount],
     ['Date', longDay(p.date), [...new Set(items.map((i) => longDay(i.date)))].join(', ') || '—', items.length && items.every((i) => i.date <= p.date), ['After invoice', 'Before invoice']],
-    ['Payer name', p.payer, items.length ? customer : '—', items.length && customer === p.payer],
-    ['Invoice number', inNote.join(', ') || 'Not in the note', ids.join(', ') || '—', ids.length && inNote.length === ids.length],
+    ['Name', p.payer, items.length ? customer : '—', items.length && customer === p.payer],
   ];
-  return `<table class="compare"><thead><tr><th>Field</th><th>Payment</th><th>Invoice</th><th>Result</th></tr></thead><tbody>${rows.map(([field, a, b, same, words = ['Same', 'Different']]) =>
+  return `<table class="compare"><thead><tr><td><span class="sr-only">Detail</span></td><th>Payment</th><th>Invoice</th><th>Result</th></tr></thead><tbody>${rows.map(([field, a, b, same, words = ['Same', 'Different']]) =>
     `<tr><th scope="row">${field}</th><td>${esc(a)}</td><td>${esc(b)}</td><td class="${same ? 'same' : 'different'}">${same ? `✓ ${words[0]}` : `⚠ ${words[1]}`}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -43,12 +41,13 @@ function drawExpanded() {
       <div class="zoom"><button class="btn" data-action="zoom" data-step="-0.2" aria-label="Zoom out">−</button><span>${Math.round(zoom * 100)}%</span><button class="btn" data-action="zoom" data-step="0.2" aria-label="Zoom in">+</button></div>
       <div class="sheet"><div style="zoom:${zoom}">${paperHtml(shownInvoice && invoice(shownInvoice))}</div></div>
     </section>
-    <aside class="panel" aria-label="Payment details">
+    <aside class="panel" aria-label="Payment details" tabindex="-1">
       <div class="nav"><button class="btn" data-action="step" data-step="-1" aria-label="Previous payment" ${at <= 0 ? 'disabled' : ''}>‹</button><button class="btn" data-action="step" data-step="1" aria-label="Next payment" ${at >= rows.length - 1 ? 'disabled' : ''}>›</button>
         <span class="muted small">Payment ${at + 1} of ${rows.length} in ${app.tab === 'done' ? 'Done' : 'To do'}</span><button class="btn" data-action="collapse">✕ Close (Esc)</button></div>
       <div class="panel-scroll">
         <div class="panel-head"><p class="amount">${money(p.amount)}</p><h3>${esc(p.payer)}</h3></div>
         <p class="muted">${longDay(p.date)} · ${esc(p.note)}</p>
+        ${creditNotice(p)}
         ${compareHtml(p, p.links.length ? ids : p.mentions ? [p.mentions] : [])}
         ${p.links.length ? `<p class="label">Linked items</p>${p.links.map((l) => itemHtml(p, l)).join('')}${paidLines(p)}` : '<p class="muted">No invoice linked. Close this view to add one.</p>'}
         ${differenceHtml(p)}
@@ -72,7 +71,7 @@ ACTIONS.expand = () => {
   zoom = 1;
   loadPdf();
   render();
-  $('#expanded [data-action="collapse"]').focus();
+  $('#expanded .panel').focus();
 };
 ACTIONS.collapse = () => {
   app.expanded = false;

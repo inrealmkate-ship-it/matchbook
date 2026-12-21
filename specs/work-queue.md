@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 5
+Status: draft 6
 
 ## 1. Purpose
 
@@ -74,9 +74,12 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 - Button "Confirm", or Enter.
 - If the difference is zero: confirms at once, shows a message with Undo, selects the next payment.
 - If the difference is not zero: does not confirm at once. A dialog explains it.
-  - Shortfall, two choices: "Customer still owes it" (selected first; the invoice stays Partly paid) or "Do not collect it" (the invoice is closed; pick a reason: bank fee, agreed discount, rounding).
-  - Extra money: one choice, confirm and keep it as credit for the next invoice.
+  - Shortfall: one group of choices. "Customer still owes it" (selected first; the invoice stays Partly paid), or do not collect it because of a bank fee, agreed discount or rounding (the invoice is closed).
+  - Extra money: confirm and it is saved as credit for that payer.
 - A shortfall is never written off automatically, even under 1.00.
+
+- What is saved: a written-off amount shows with its reason on the Done payment. Credit shows on the Done payment, on later payments from the same payer, and per client on the Clients page. Using credit to pay an invoice is not in version 1.
+- Each linked invoice says what will happen to it, for example "Paid after you confirm".
 
 ### Reject
 - Button "Reject", or Backspace (not while typing in a field).
@@ -110,12 +113,14 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 | Cmd+Z | Undo |
 | ? | Show shortcuts |
 
+Confirm and Reject buttons show their keys. In a dialog, arrows choose, Enter confirms, Esc cancels. Opening the expanded view keeps Enter as Confirm.
+
 ## 7. Expanded view
 
 Opens with the Expand button or E. Covers the list.
 
 - **Left:** invoice PDF with zoom and scroll. No page switcher: a long invoice scrolls. With several invoices, tabs move between them.
-- **Right:** payment details, all linked items, and a comparison table: amount, date, payer name, invoice number. Each row says its result in words: "Same" or "Different"; for the date, "After invoice" or "Before invoice".
+- **Right:** payment details, all linked items, and a comparison table: amount, date, name. Invoice numbers are not a row: many payers do not write them, and the reason line says when they do. Each row says its result in words: "Same" or "Different"; for the date, "After invoice" or "Before invoice".
 - Confirm and Reject stay visible without scrolling.
 - Previous and next payment buttons, so the user can work without closing it. The counter names the list, for example "Payment 1 of 18 in To do".
 - Closing returns to the same row and scroll position.
