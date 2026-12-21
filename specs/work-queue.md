@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 7
+Status: draft 8
 
 ## 1. Purpose
 
@@ -37,7 +37,15 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 **Table footer:** total amount of the listed rows, then pages (previous, numbers, next), "1-10 of 21" and rows per page (10, 25, 50).
 
-**Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons. If the invoice is made out to another name than the payer, a notice says so.
+**Side panel** (normal width): payer, date and note, then the sum, reason and action buttons.
+
+The sum is one block with all amounts in one right-hand column:
+1. **Received:** the payment amount, large.
+2. One line per invoice with the amount it still needs. "+" before a second and third invoice, "−" before a credit note.
+3. **Invoices total**, when there is more than one line.
+4. The result: "✓ Match" (green), "Still owed €X" (amber) or "Extra €X" (blue).
+
+ If the invoice is made out to another name than the payer, a notice says so.
 
 **Invoices and Clients pages:** simple read-only tables in the same style.
 
