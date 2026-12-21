@@ -5,15 +5,8 @@ app.perPage = 25;
 const hiddenColumns = new Set();
 const COLUMNS = { date: 'Date', note: 'Note', status: 'Status', linked: 'Linked' };
 
-// Remember the menu choice. Storage can be blocked, so failing is fine.
-const remember = (value) => { try { localStorage.setItem('matchbook.menu', value); } catch { /* not saved */ } };
-try { document.body.classList.toggle('menu-closed', localStorage.getItem('matchbook.menu') === 'closed'); } catch { /* use the default */ }
-const narrow = () => matchMedia('(max-width: 900px)').matches;
-
-ACTIONS.menu = () => {
-  if (narrow()) document.body.classList.toggle('menu-open');
-  else remember(document.body.classList.toggle('menu-closed') ? 'closed' : 'open');
-};
+// The menu button only shows on narrow screens, where the menu opens over the page.
+ACTIONS.menu = () => document.body.classList.toggle('menu-open');
 ACTIONS['close-menu'] = () => document.body.classList.remove('menu-open');
 ACTIONS.go = (el) => {
   app.page = el.dataset.page;
@@ -129,7 +122,6 @@ render = () => {
   const title = { queue: 'Work queue', invoices: 'Invoices', clients: 'Clients' }[app.page];
   $('#page-title').textContent = title;
   document.title = `Matchbook: ${title.toLowerCase()}`;
-  document.body.classList.toggle('viewing', !!app.expanded);
   document.querySelectorAll('[data-action="go"]').forEach((b) => b.setAttribute('aria-current', b.dataset.page === app.page ? 'page' : 'false'));
 
   const empty = !!$('#list-message').innerHTML || !!loadState;

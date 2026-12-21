@@ -14,7 +14,7 @@ Matchbook matches bank payments to invoices. It is built for accounting firms th
 - Confirm several exact matches at once
 - Decide what happens with a shortfall or an overpayment, so a difference is never accepted by accident
 - Compare a payment with its invoice side by side in the expanded view
-- Browse with a collapsible side menu, table pages, a column picker and CSV export
+- Browse with a side menu, table pages, a column picker and CSV export
 - Look up all invoices and clients on their own pages
 - Search, filter and sort, or work with the keyboard only (press `?` for shortcuts)
 

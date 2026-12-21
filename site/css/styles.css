@@ -15,19 +15,15 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 /* Page layout */
 .shell { display: flex; height: 100%; }
 .app { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.sidebar { flex: none; width: 216px; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-2); background: var(--color-bg-inverse); color: var(--color-text-on-inverse); overflow: hidden; transition: width .2s; }
+.sidebar { flex: none; width: 216px; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-2); background: var(--color-bg-inverse); color: var(--color-text-on-inverse); overflow: hidden; }
 .logo { margin: 0 0 var(--space-3); padding: 0 var(--space-3); font: 600 var(--font-size-lg)/32px var(--font-heading), sans-serif; text-transform: uppercase; white-space: nowrap; }
-.logo b { display: none; font-weight: 600; }
 .sidebar button { display: flex; align-items: center; gap: var(--space-3); height: 40px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: none; color: inherit; text-align: left; white-space: nowrap; }
 .sidebar button:hover { background: rgb(255 255 255 / .1); }
 .sidebar button[aria-current="page"] { background: var(--color-action-primary); }
 .sidebar :focus-visible, .topbar :focus-visible { outline-color: var(--color-text-on-inverse); }
-body.menu-closed .sidebar, body.viewing .sidebar { width: 56px; }
-body.menu-closed .sidebar span, body.viewing .sidebar span { display: none; }
-body.menu-closed .logo b, body.viewing .logo b { display: inline; }
 .scrim { display: none; }
 .topbar { display: flex; align-items: center; gap: var(--space-4); height: 56px; flex: none; padding: 0 var(--space-4); background: var(--color-bg-inverse); color: var(--color-text-on-inverse); }
-.menu-button { display: inline-flex; padding: var(--space-2); border: 0; background: none; color: inherit; }
+.menu-button { display: none; padding: var(--space-2); border: 0; background: none; color: inherit; }
 .search { display: flex; align-items: center; gap: var(--space-2); width: 360px; height: 36px; margin-left: auto; padding: 0 var(--space-3); background: var(--color-bg-surface); color: var(--color-text-primary); border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; }
 .search:focus-within { box-shadow: 0 0 0 2px var(--color-border-focus); }
@@ -170,7 +166,7 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 .viewer { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-height: 0; padding: var(--space-4); background: var(--color-bg-subtle); border-radius: var(--radius-panel); }
 .zoom { display: flex; align-items: center; gap: var(--space-3); }
 .sheet { flex: 1; min-height: 0; width: 100%; overflow: auto; }
-.paper { width: 480px; min-height: 640px; margin: 0 auto; padding: var(--space-8); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); }
+.paper { width: min(480px, 100%); min-height: 640px; margin: 0 auto; padding: var(--space-8); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); }
 .paper table { width: 100%; border-collapse: collapse; margin: var(--space-6) 0; }
 .paper th, .paper td { padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border-default); text-align: left; }
 .paper th:last-child, .paper td:last-child, .paper .total { text-align: right; }
@@ -203,11 +199,10 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
   .body.expanded { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .sidebar, body.viewing .sidebar, body.menu-closed .sidebar { position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 216px; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .sidebar { position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 216px; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
   body.menu-open .sidebar { transform: none; visibility: visible; }
-  body.menu-closed .sidebar span, body.viewing .sidebar span { display: inline; }
-  body.menu-closed .logo b, body.viewing .logo b { display: none; }
   body.menu-open .scrim { display: block; position: fixed; z-index: 24; inset: 0; background: rgb(0 0 0 / .4); }
+  .menu-button { display: inline-flex; }
   .topbar { gap: var(--space-2); padding: 0 var(--space-3); }
   .search { width: auto; flex: 1; min-width: 0; }
   .search kbd { display: none; }

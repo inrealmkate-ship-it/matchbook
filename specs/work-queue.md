@@ -23,7 +23,7 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 ## 4. Layout
 
-**Side menu:** dark, on the left. Logo (client firm's brand) on top, then Work queue, Invoices, Clients, each with an icon. It collapses to icons only, and remembers this. On narrow screens it opens over the page.
+**Side menu:** dark, on the left. Logo (client firm's brand) on top, then Work queue, Invoices, Clients, each with an icon. It is always open on wide screens. On narrow screens a menu button opens it over the page.
 
 **Top bar:** dark. Menu button, search, and the signed-in person's initials.
 
