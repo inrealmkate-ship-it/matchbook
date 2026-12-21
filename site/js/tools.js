@@ -160,7 +160,7 @@ render = () => {
 };
 
 /* ---------- Keyboard ---------- */
-const SHORTCUTS = [['↑ ↓', 'Move selection'], ['Enter', 'Confirm'], ['Backspace', 'Reject'], ['E', 'Expand or collapse'], ['Esc', 'Close expanded view, then clear search'], ['/', 'Go to search'], ['⌘ Z or Ctrl Z', 'Undo'], ['?', 'Show shortcuts']];
+const SHORTCUTS = [['↑ ↓', 'Move selection'], ['← →', 'Move between Confirm and Reject'], ['Enter', 'Press the outlined button'], ['Backspace', 'Reject'], ['Esc', 'Clear search'], ['/', 'Go to search'], ['⌘ Z or Ctrl Z', 'Undo'], ['?', 'Show shortcuts']];
 ACTIONS.shortcuts = () => dialog('Keyboard shortcuts', `<dl class="keys">${SHORTCUTS.map(([k, l]) => `<dt><kbd>${k}</kbd></dt><dd>${l}</dd>`).join('')}</dl>`, null);
 
 function move(step) {
@@ -177,7 +177,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (openName) return closePopover();
     if (!$('#client-menu').hidden) { $('#client-menu').hidden = true; return; }
-    if (app.expanded) return ACTIONS.collapse();
     if (app.mode) return ACTIONS.cancel();
     $('#search').value = '';
     $('#search').blur();
@@ -188,9 +187,11 @@ document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || openName) return;
   if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-  else if (e.key === 'Enter' && !e.target.closest('button, a')) { e.preventDefault(); ACTIONS.confirm(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const button = $(`#panel .actions [data-action="${e.key === 'ArrowLeft' ? 'confirm' : 'reject'}"]`);
+    if (button && !button.disabled) { e.preventDefault(); button.focus(); }
+  } else if (e.key === 'Enter' && !e.target.closest('button, a')) { e.preventDefault(); ACTIONS[app.action](); }
   else if (e.key === 'Backspace') { e.preventDefault(); ACTIONS.reject(); }
-  else if (e.key.toLowerCase() === 'e') ACTIONS.expand?.();
   else if (e.key === '/') { e.preventDefault(); $('#search').focus(); }
   else if (e.key === '?') ACTIONS.shortcuts();
 });
