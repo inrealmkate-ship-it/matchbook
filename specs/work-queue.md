@@ -23,19 +23,25 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 ## 4. Layout
 
-**Top bar:** product logo (client firm's brand) on the left, search in the top right corner.
+**Side menu:** dark, on the left. Logo (client firm's brand) on top, then Work queue, Invoices, Clients, each with an icon. It collapses to icons only, and remembers this. On narrow screens it opens over the page.
 
-**Client selector:** below the top bar, directly above the tabs.
+**Top bar:** dark. Menu button, search, and the signed-in person's initials.
 
-**Tabs:** To do, Done. Each shows a count. They look like tabs (underline on the selected one), not like buttons.
+**Page header:** page title on the left, primary button "Export" on the right (saves the rows now listed as a CSV file).
 
-**Filters:** top right above the list: Status, Date range, Amount range. Quiet buttons with no border or background. Each has an icon and an arrow to show that it opens.
+**Client selector and tabs:** under the page header. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
 
-**Payment list columns:** checkbox, date, payer, note, amount, status, linked invoices (for example "2 invoices").
+**Table toolbar:** "Total: N items" on the left. On the right: Status, Date range, Amount range, Columns. Small soft-gray buttons with an icon.
+
+**Table:** bordered, with a shaded header row and a line between rows. Columns: checkbox, date (with year below), payer, note, amount, status, linked (count, with invoice numbers below). "Columns" shows or hides date, note, status and linked.
+
+**Table footer:** total amount of the listed rows, then pages (previous, numbers, next), "1-10 of 21" and rows per page (10, 25, 50).
 
 **Side panel** (normal width): payment details, linked invoices, difference, reason, action buttons, Expand button (with an icon).
 
 **Expanded view** (see section 7).
+
+**Invoices and Clients pages:** simple read-only tables in the same style.
 
 ## 5. Statuses
 
@@ -51,7 +57,7 @@ Invoices have their own state: Not paid, Partly paid, Paid, Overpaid.
 
 ### List
 - Click a row: it is selected and the side panel opens.
-- Up and down arrows move the selection. The list scrolls to keep it visible.
+- Up and down arrows move the selection. The list scrolls, and changes page, to keep it visible.
 - Click a column header: sort by date, payer or amount. Click again to reverse.
 - Filter by status, date range and amount range. Active filters are shown and can be removed one by one.
   - Status: a list with checkboxes.

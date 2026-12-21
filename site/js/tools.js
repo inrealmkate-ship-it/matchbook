@@ -1,4 +1,4 @@
-// Search, filters, sorting, client selector, keyboard and very long lists.
+// Search, filters, sorting, client selector, and keyboard.
 const noFilters = () => ({ statuses: [], from: '', to: '', min: '', max: '' });
 let filters = noFilters();
 let sort = null; // { key, dir } once the user picks one; it stays until changed.
@@ -136,24 +136,7 @@ ACTIONS['pick-client'] = (el) => {
   render();
 };
 
-/* ---------- Draw: chips, sort arrows, client menu, long lists ---------- */
-const ROW = 50; // row height in pixels
-const LONG = 200; // above this, only the rows on screen are drawn
-function drawWindow(rows) {
-  const list = $('.list');
-  const start = Math.max(0, Math.floor(list.scrollTop / ROW) - 5);
-  const end = Math.min(rows.length, start + Math.ceil(list.clientHeight / ROW) + 10);
-  const gap = (n) => `<tr class="gap" aria-hidden="true"><td colspan="7" style="height:${n * ROW}px"></td></tr>`;
-  $('#rows').innerHTML = gap(start) + rows.slice(start, end).map(rowHtml).join('') + gap(rows.length - end);
-}
-let longRows = null;
-drawRows = (rows) => {
-  longRows = rows.length > LONG ? rows : null;
-  if (longRows) return drawWindow(longRows);
-  $('#rows').innerHTML = rows.map(rowHtml).join('');
-};
-$('.list').addEventListener('scroll', () => { if (longRows) drawWindow(longRows); });
-
+/* ---------- Draw: chips, sort arrows, client menu ---------- */
 const drawWithActions = render;
 render = () => {
   drawWithActions();
@@ -185,8 +168,6 @@ function move(step) {
   const at = rows.findIndex((p) => p.id === app.selected);
   const next = rows[Math.min(rows.length - 1, Math.max(0, at + step))];
   if (!next) return;
-  // In a very long list the next row may not be drawn yet, so scroll there first.
-  if (longRows) $('.list').scrollTop = Math.max(0, (rows.indexOf(next) - 4) * ROW);
   select(next.id, true);
 }
 
@@ -202,7 +183,7 @@ document.addEventListener('keydown', (e) => {
     $('#search').blur();
     return render();
   }
-  if (typing) return;
+  if (typing || app.page !== 'queue') return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
   if (e.metaKey || e.ctrlKey || e.altKey || openName) return;
   if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
