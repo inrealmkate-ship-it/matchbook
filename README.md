@@ -4,6 +4,8 @@
 
 Matchbook matches bank payments to invoices. It is built for accounting firms that look after many client businesses, and for company finance teams.
 
+![Matchbook work queue: a list of payments to check, with the selected payment's linked invoice and difference on the right](docs/screenshot.png)
+
 ## What you can do
 
 - See what still needs attention, per client, in **To do** and **Done**
