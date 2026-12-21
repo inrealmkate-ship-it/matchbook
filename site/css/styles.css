@@ -225,3 +225,9 @@ dialog .label { margin: var(--space-3) 0 var(--space-2); }
 .sum-row.total { font-weight: 600; }
 .sum .remove { padding: 0; border: 0; background: none; color: var(--color-text-muted); font-size: var(--font-size-xs); text-decoration: underline; }
 .sum .difference { border-radius: 0; }
+
+/* Sliding from one payment to the next. The buttons stay still. */
+.panel { overflow: hidden; }
+.panel:not([hidden]) { position: relative; }
+.panel .actions { position: relative; z-index: 1; background: var(--color-bg-surface); }
+.panel-scroll.leaving { position: absolute; pointer-events: none; }

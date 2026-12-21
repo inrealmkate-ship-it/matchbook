@@ -86,9 +86,49 @@ function selectAfter(id, before) {
 const confirmed = (p) => { p.status = 'done'; p.history = [{ action: 'Confirmed', who: ME, when: now() }, ...p.history]; };
 const canConfirm = (p) => p && p.status !== 'done' && p.links.length > 0;
 
+// A short, soft two-note chime. Made in the browser, so there is no sound file.
+let audio;
+function chime() {
+  if (!window.AudioContext) return;
+  audio = audio || new AudioContext();
+  audio.resume();
+  [[1318.5, 0], [1975.5, 0.08]].forEach(([pitch, delay]) => {
+    const start = audio.currentTime + delay;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = pitch;
+    volume.gain.setValueAtTime(0.0001, start);
+    volume.gain.exponentialRampToValueAtTime(0.12, start + 0.01);
+    volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.5);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start + 0.5);
+  });
+}
+
+// The finished payment slides up and out, the next one comes in from below.
+const panelCopy = () => $('#panel .panel-scroll')?.cloneNode(true);
+function slidePanel(old) {
+  const next = $('#panel .panel-scroll');
+  if (!old || !next || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $('#panel .leaving')?.remove();
+  old.classList.add('leaving');
+  old.inert = true;
+  old.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  Object.assign(old.style, { top: `${next.offsetTop}px`, left: `${next.offsetLeft}px`, width: `${next.offsetWidth}px`, height: `${next.offsetHeight}px` });
+  $('#panel').append(old);
+  const timing = { duration: 320, easing: 'cubic-bezier(.2, .7, .2, 1)' };
+  old.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], { ...timing, fill: 'forwards' }).onfinish = () => old.remove();
+  next.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], timing);
+}
+
 function finishConfirm(p, prepare = () => {}) {
   const before = visibleRows().map((x) => x.id);
-  if (change([p], (x) => { prepare(x); confirmed(x); }, () => `Confirmed, ${leftCount()} left`)) selectAfter(p.id, before);
+  const old = panelCopy();
+  if (!change([p], (x) => { prepare(x); confirmed(x); }, () => `Confirmed, ${leftCount()} left`)) return;
+  selectAfter(p.id, before);
+  slidePanel(old);
+  chime();
 }
 
 ACTIONS.confirm = () => {
@@ -136,12 +176,16 @@ ACTIONS.cancel = () => { app.mode = null; render(); };
 ACTIONS.reject = () => {
   const p = payment(app.selected);
   if (!p || p.status === 'done' || !p.links.length) return;
-  change([p], (x) => {
+  const before = visibleRows().map((x) => x.id);
+  const old = panelCopy();
+  const rejected = change([p], (x) => {
     x.links = [];
     x.status = 'check';
     x.history = [{ action: 'Rejected', who: ME, when: now() }, ...x.history];
   }, () => 'Match rejected');
-  select(p.id, true);
+  if (!rejected) return select(p.id, true);
+  selectAfter(p.id, before);
+  slidePanel(old);
 };
 
 ACTIONS['remove-link'] = (el) => {
@@ -199,7 +243,13 @@ ACTIONS.bulk = () => {
   dialog(ok.length ? `Confirm ${plural(ok.length, 'payment')}?` : 'Nothing can be confirmed together',
     `${ok.length ? `<p>Total ${total}.</p>` : ''}${list ? `<p>Skipped:</p><ul>${list}</ul>` : ''}`,
     ok.length ? `Confirm ${ok.length}` : null,
-    () => { app.checked.clear(); change(ok, confirmed, () => `${ok.length} confirmed, ${leftCount()} left`); });
+    () => {
+      const old = panelCopy();
+      app.checked.clear();
+      if (!change(ok, confirmed, () => `${ok.length} confirmed, ${leftCount()} left`)) return;
+      slidePanel(old);
+      chime();
+    });
 };
 
 document.addEventListener('change', (e) => {
