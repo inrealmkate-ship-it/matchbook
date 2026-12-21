@@ -131,7 +131,8 @@ function panelHtml(p) {
   } else {
     body += '<div class="empty"><h3>No invoice found</h3><p class="muted">No open invoice fits this payment.</p></div>';
   }
-  if (p.status !== 'done') body += '<button class="btn btn-ghost" data-action="search-invoices">＋ Add invoice</button>';
+  // Only useful while part of the payment has no invoice.
+  if (p.status !== 'done' && difference(p) > 0) body += '<button class="btn btn-ghost" data-action="search-invoices">＋ Add invoice</button>';
   body += differenceHtml(p);
   if (p.reason && p.links.length) body += `<p class="muted">ⓘ ${esc(p.reason)}</p>`;
   body += historyHtml(p);

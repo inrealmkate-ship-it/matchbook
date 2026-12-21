@@ -85,7 +85,7 @@ ACTIONS.confirm = () => {
     return toast('Sam Rivera confirmed this a moment ago. Nothing was saved twice.');
   }
   // A difference is never accepted by accident: first choose what happens.
-  if (difference(p) !== 0) { app.mode = 'choose'; render(); $('#panel [data-choice]')?.focus(); return; }
+  if (difference(p) !== 0) return askAboutDifference(p);
   finishConfirm(p);
 };
 
@@ -94,14 +94,24 @@ const writeOff = (p, reason) => {
   p.writeOff = { id: link.id, amount: -difference(p), reason };
   link.amount += difference(p);
 };
-ACTIONS['accept-shortfall'] = () => { const p = payment(app.selected); finishConfirm(p, (x) => writeOff(x, 'Shortfall accepted')); };
-ACTIONS['keep-open'] = () => {
-  finishConfirm(payment(app.selected), (p) => { p.links.find((l) => invoice(l.id).type === 'invoice').amount += difference(p); });
-};
-ACTIONS['give-reason'] = () => dialog('Why is the amount different?',
-  '<label class="field">Reason<select id="reason"><option>Bank fee</option><option>Agreed discount</option><option>Rounding</option></select></label>',
-  'Confirm', () => { const reason = $('#reason').value; finishConfirm(payment(app.selected), (p) => writeOff(p, reason)); });
-ACTIONS['keep-credit'] = () => finishConfirm(payment(app.selected));
+function askAboutDifference(p) {
+  const d = difference(p);
+  const amount = money(Math.abs(d));
+  if (d > 0) {
+    return dialog(`${amount} extra`, `<p>${esc(p.payer)} paid ${money(p.amount)}, which is ${amount} more than the invoices. The extra stays as credit for the next invoice.</p>`,
+      'Confirm', () => finishConfirm(p));
+  }
+  dialog(`${amount} is missing`, `<p>${esc(p.payer)} paid ${money(p.amount)}, but the invoices add up to ${money(p.amount - d)}.</p>
+    <label class="choice"><input type="radio" name="missing" value="owed" checked><span><strong>Customer still owes ${amount}</strong><span class="muted small">The invoice stays partly paid.</span></span></label>
+    <label class="choice"><input type="radio" name="missing" value="drop"><span><strong>Do not collect it</strong><span class="muted small">The invoice is closed as paid.</span></span></label>
+    <label class="field" id="reason-field" hidden>Reason<select id="reason"><option>Bank fee</option><option>Agreed discount</option><option>Rounding</option></select></label>`,
+    'Confirm', () => {
+      const drop = document.querySelector('[name="missing"][value="drop"]').checked;
+      const reason = $('#reason').value;
+      finishConfirm(p, (x) => (drop ? writeOff(x, reason) : (x.links.find((l) => invoice(l.id).type === 'invoice').amount += d)));
+    });
+}
+document.addEventListener('change', (e) => { if (e.target.name === 'missing') $('#reason-field').hidden = e.target.value !== 'drop'; });
 ACTIONS.cancel = () => { app.mode = null; render(); };
 
 ACTIONS.reject = () => {
@@ -184,16 +194,8 @@ document.addEventListener('change', (e) => {
 panelActions = (p) => {
   const off = offline ? 'disabled' : '';
   if (p.status === 'done') return `<div class="actions"><button class="btn" data-action="reopen" ${off}>Reopen</button></div>`;
-  if (app.mode === 'choose') {
-    const d = difference(p);
-    const choices = d < 0
-      ? `<button class="btn" data-choice data-action="keep-open">Keep ${money(-d)} open on the invoice</button><button class="btn" data-action="give-reason">Give a reason</button>`
-      : `<button class="btn" data-choice data-action="keep-credit">Keep ${money(d)} as unused credit and confirm</button>`;
-    return `<p class="muted small">Not confirmed yet. Choose what happens to the ${money(Math.abs(d))}.</p><div class="choices">${choices}<button class="btn btn-ghost" data-action="cancel">Cancel</button></div>`;
-  }
-  const accept = difference(p) < 0 && p.links.length ? `<button class="btn" data-action="accept-shortfall" ${off}>Accept ${money(-difference(p))} shortfall</button>` : '';
   const none = offline || !p.links.length ? 'disabled' : '';
-  return `${accept}<div class="actions"><button class="btn btn-primary" data-action="confirm" ${none}>Confirm</button><button class="btn" data-action="reject" ${none}>Reject</button></div>`;
+  return `<div class="actions"><button class="btn btn-primary" data-action="confirm" ${none}>Confirm</button><button class="btn" data-action="reject" ${none}>Reject</button></div>`;
 };
 
 // Adds the parts that only exist once actions work: search, bulk bar, offline lock.

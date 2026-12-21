@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 4
+Status: draft 5
 
 ## 1. Purpose
 
@@ -29,11 +29,11 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 **Page header:** page title on the left, primary button "Export" on the right (saves the rows now listed as a CSV file).
 
-**Client selector and tabs:** under the page header. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
+**Client selector and tabs:** under the page header. The selector reads "Client: name": it is the business whose bank account we are looking at. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
 
 **Table toolbar:** "Total: N items" on the left. On the right: Status, Date range, Amount range, Columns. Small soft-gray buttons with an icon.
 
-**Table:** bordered, with a shaded header row and a line between rows. Columns: checkbox, date (with year below), payer, note, amount, status, linked (count, with invoice numbers below). "Columns" shows or hides date, note, status and linked.
+**Table:** bordered, with a shaded header row and a line between rows. Columns: checkbox, date (with year below), paid by (who sent the money to the client), note, amount, status, invoices (count, with invoice numbers below). Widths are shares of the table, so wide screens have no large gap. "Columns" shows or hides date, note, status and invoices.
 
 **Table footer:** total amount of the listed rows, then pages (previous, numbers, next), "1-10 of 21" and rows per page (10, 25, 50).
 
@@ -73,14 +73,17 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 ### Confirm
 - Button "Confirm", or Enter.
 - If the difference is zero: confirms at once, shows a message with Undo, selects the next payment.
-- A shortfall is never accepted automatically, even under 1.00. The user can accept it with one click.
-- If the difference is not zero: does not confirm at once. The user sees the difference and chooses what happens (keep the rest open on the invoice, or give a reason).
+- If the difference is not zero: does not confirm at once. A dialog explains it.
+  - Shortfall, two choices: "Customer still owes it" (selected first; the invoice stays Partly paid) or "Do not collect it" (the invoice is closed; pick a reason: bank fee, agreed discount, rounding).
+  - Extra money: one choice, confirm and keep it as credit for the next invoice.
+- A shortfall is never written off automatically, even under 1.00.
 
 ### Reject
 - Button "Reject", or Backspace (not while typing in a field).
 - The links are removed, status becomes To check, message with Undo.
 
 ### Add or remove an invoice by hand
+- "Add invoice" shows only while some of the payment is not covered by an invoice: no match found, a match was rejected or removed, or the customer paid for more than the system found.
 - "Add invoice" searches the customer's open invoices. All open invoices can also be searched.
 - Each linked invoice has "Remove".
 - The difference updates immediately.
@@ -112,9 +115,9 @@ Suggested match first, then To check by largest amount. A sort chosen by the use
 Opens with the Expand button or E. Covers the list.
 
 - **Left:** invoice PDF with zoom and scroll. No page switcher: a long invoice scrolls. With several invoices, tabs move between them.
-- **Right:** payment details, all linked items, and a comparison table: amount, date, payer name, invoice number. Each row says "Same" or "Different", in words.
+- **Right:** payment details, all linked items, and a comparison table: amount, date, payer name, invoice number. Each row says its result in words: "Same" or "Different"; for the date, "After invoice" or "Before invoice".
 - Confirm and Reject stay visible without scrolling.
-- Previous and next payment buttons, so the user can work without closing it.
+- Previous and next payment buttons, so the user can work without closing it. The counter names the list, for example "Payment 1 of 18 in To do".
 - Closing returns to the same row and scroll position.
 
 ## 8. Checking a match
@@ -129,7 +132,7 @@ The user can verify everything without trusting the suggestion. All linked items
 | C2 | One payment covers 2 or more invoices (800 pays 500 + 300) | All invoices listed with a total |
 | C3 | Several payments for 1 invoice (500 + 300 pay 800) | All payments listed, "800 of 800 paid" |
 | C4 | Partial payment (only 500 of 800) | "500 of 800 paid, 300 left". Invoice stays Partly paid |
-| C5 | Small shortfall, such as a bank fee (985 for 1,000) | Difference 15, asks for a reason |
+| C5 | Small shortfall, such as a bank fee (985 for 1,000) | Difference 15. Confirm asks: still owed, or do not collect |
 | C6 | Overpayment (850 for 800) | "50 extra". Can stay as unused credit |
 | C7 | Credit note applies (invoice 800, credit 50, payment 750) | Credit note listed, difference 0 |
 | C8 | Two invoices with the same amount | To check, both offered as candidates, none preselected |
@@ -185,6 +188,6 @@ Drag to match, reasons for differences, dashboard, AI helper. Not planned: file 
 
 ## 15. Decisions
 
-1. No automatic acceptance of a shortfall under 1.00. It is shown, and the user accepts it with one click.
+1. No automatic acceptance of a shortfall under 1.00. It is shown, and the user decides in the confirm dialog.
 2. Anyone can reopen a Done payment for now. History records who did it.
 3. Version 1 uses euros only. Case C13 is for later.

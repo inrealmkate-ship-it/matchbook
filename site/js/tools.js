@@ -154,7 +154,7 @@ render = () => {
   $('#chips').hidden = !chips.length;
   $('[data-filter="status"]').hidden = app.tab === 'done';
   const client = DATA.clients.find((c) => c.id === app.client);
-  $('#client').innerHTML = `${client.name} <span aria-hidden="true">▾</span>`;
+  $('#client').innerHTML = `<span><span class="muted">Client:</span> ${client.name}</span> <span aria-hidden="true">▾</span>`;
   $('#client').hidden = urlState === 'one-client';
   $('#client-menu').innerHTML = DATA.clients.map((c) => `<button role="option" aria-selected="${c.id === app.client}" data-action="pick-client" data-id="${c.id}"><span>${c.name}</span><span class="muted small">${clientLeft(c.id)} left ${c.id === app.client ? '✓' : ''}</span></button>`).join('');
 };

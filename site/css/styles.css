@@ -69,6 +69,7 @@ table.payments.plain { table-layout: auto; }
 .payments td { height: 48px; border-bottom: 1px solid var(--color-border-default); line-height: 18px; }
 .payments .sub { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--color-text-muted); font-size: var(--font-size-xs); line-height: 16px; }
 .payments .num { text-align: right; font-variant-numeric: tabular-nums; }
+.payments:not(.plain) .num { padding-right: var(--space-4); }
 .payments td.num, .payments td.payer { font-weight: 600; }
 .payments tbody tr { cursor: pointer; }
 .payments.plain tbody tr { cursor: default; }
@@ -121,7 +122,10 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-ac
 /* Actions */
 .app > .notice { margin: 0; border-radius: 0; }
 .bulk { display: flex; align-items: center; gap: var(--space-3); }
-.choices { display: flex; flex-direction: column; gap: var(--space-2); }
+.choice { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--color-action-primary); background: var(--color-bg-selected); }
+.choice span span { display: block; }
+.choice input { accent-color: var(--color-action-primary); }
 .toast { position: fixed; z-index: 30; left: 50%; bottom: var(--space-6); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-4); min-height: 52px; padding: var(--space-2) var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-inverse); color: var(--color-text-on-inverse); box-shadow: 0 8px 24px rgb(0 0 0 / .2); }
 .toast .btn { color: var(--color-text-primary); }
 dialog { width: min(440px, 92vw); padding: var(--space-6); border: 0; border-radius: var(--radius-panel); box-shadow: 0 16px 48px rgb(0 0 0 / .2); }
@@ -220,7 +224,8 @@ dialog h2 { margin: 0 0 var(--space-3); font: 600 var(--font-size-lg)/28px var(-
 }
 @media (max-width: 600px) {
   .payments:not(.plain) .c-status, .payments col.c-status { display: none; }
-  .payments:not(.plain) col:nth-child(3) { width: auto !important; }
+  .payments:not(.plain) col.c-payer { width: auto !important; }
+  .payments:not(.plain) col.c-amount { width: 104px !important; }
   .payments:not(.plain) col.c-date { width: 66px !important; }
   .payments:not(.plain) td.c-date, .payments:not(.plain) th.c-date { padding: 0 var(--space-1); }
 }

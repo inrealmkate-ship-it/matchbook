@@ -16,7 +16,8 @@ Matchbook matches bank payments to invoices. It is built for accounting firms th
 - Compare a payment with its invoice side by side in the expanded view
 - Browse with a side menu, table pages, a column picker and CSV export
 - Look up all invoices and clients on their own pages
-- Search, filter and sort, or work with the keyboard only (press `?` for shortcuts)
+- Search, filter and sort
+- Use the mouse, or keyboard shortcuts (press `?` to see them)
 
 The app opens with sample data. Changes reset when you reload the page.
 
