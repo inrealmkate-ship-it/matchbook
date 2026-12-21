@@ -42,12 +42,12 @@ const DATA = (() => {
 
   const payments = [
     pay('juniper', '12-12', 'Alder & Finch Ltd', 'Payment for invoice INV-1042, thank you', 800, [['INV-1042', 800]], exact),
+    pay('juniper', '12-11', 'Hollis Print', 'INV-1044 bank fee deducted', 985, [['INV-1044', 1000]], numberInNote),
+    pay('juniper', '12-11', 'Dovetail Joinery', 'INV-1029 less credit CN-0017', 750, [['INV-1029', 800], ['CN-0017', -50]], { reason: 'Invoice and credit note numbers in the note' }),
     pay('juniper', '12-12', 'Bramble Foods', 'INV-1051 INV-1052', 800, [['INV-1051', 500], ['INV-1052', 300]], { reason: 'Both invoice numbers are in the note' }),
     pay('juniper', '12-11', 'Copperfield Cafe', 'Second part of INV-1038', 500, [['INV-1038', 500]], { reason: 'Invoice number in the note, two payments add up' }),
     pay('juniper', '12-11', 'Larkin Books', 'Part payment INV-1040', 500, [['INV-1040', 500]], numberInNote),
-    pay('juniper', '12-11', 'Dovetail Joinery', 'INV-1029 less credit CN-0017', 750, [['INV-1029', 800], ['CN-0017', -50]], { reason: 'Invoice and credit note numbers in the note' }),
     pay('juniper', '12-10', 'Eastgate Grocers', 'Invoice 1047', 1240.5, [['INV-1047', 1240.5]], exact),
-    pay('juniper', '12-11', 'Hollis Print', 'INV-1044 bank fee deducted', 985, [['INV-1044', 1000]], numberInNote),
     pay('juniper', '12-10', 'Juno Studio', 'INV-1033', 850, [['INV-1033', 800]], numberInNote),
     pay('juniper', '12-12', 'Fernhill Dairy', 'Transfer', 3600, [], { candidates: ['INV-1035', 'INV-1046'] }),
     pay('juniper', '12-09', 'Gullwing Marine', 'Settlement for November, see remittance sent by email on Friday', 2450),
