@@ -11,16 +11,30 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Main">
+    <p class="logo"><span>Larkspur</span><b aria-hidden="true">L</b></p>
+      <button type="button" data-action="go" data-page="queue" title="Work queue"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>Work queue</span></button>
+      <button type="button" data-action="go" data-page="invoices" title="Invoices"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-2-1.3L8 14l-2-1.3L4 14zM6 5.5h4M6 8.5h4"/></svg><span>Invoices</span></button>
+      <button type="button" data-action="go" data-page="clients" title="Clients"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 13c.5-2.5 2-3.7 4-3.7s3.5 1.2 4 3.7M10.5 3.5a2.3 2.3 0 0 1 0 4.2M12 9.6c1.2.5 1.8 1.6 2 3.4"/></svg><span>Clients</span></button>
+  </nav>
+  <div class="scrim" data-action="close-menu"></div>
   <div class="app">
     <header class="topbar">
-      <h1 class="logo">Larkspur Accounting</h1>
+      <button type="button" class="menu-button" data-action="menu" aria-label="Show or hide menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
       <label class="search">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
         <span class="sr-only">Search</span>
         <input id="search" type="search" placeholder="Search payer, note, amount, invoice">
         <kbd>/</kbd>
       </label>
+      <span class="user" title="Signed in">AK</span>
     </header>
+
+    <div class="page-head">
+      <h1 id="page-title">Work queue</h1>
+      <button class="btn btn-primary" type="button" data-action="export"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Export</button>
+    </div>
 
     <p class="notice" id="offline" role="status" hidden>You are offline. Actions are paused.</p>
 
@@ -35,29 +49,43 @@
             <button class="tab" role="tab" aria-selected="true" data-action="tab" data-tab="todo">To do<span class="count" id="count-todo"></span></button>
             <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="done">Done<span class="count" id="count-done"></span></button>
           </div>
+        </div>
+        <div class="table-bar">
+          <span class="small" id="item-count"></span>
+          <div class="table-tools">
           <div class="bulk" id="bulk" hidden><strong id="bulk-count"></strong><button class="btn btn-primary" type="button" data-action="bulk">Confirm selected</button></div>
           <div class="filters" id="filters">
-            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="status" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Status <span aria-hidden="true">▾</span></button>
-            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="date" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v10.5H3zM2.5 7h11M5 2v3M11 2v3"/></svg>Date range <span aria-hidden="true">▾</span></button>
-            <button class="btn btn-ghost" type="button" data-action="filter" data-filter="amount" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 4.2A4.8 4.8 0 0 0 4.6 8a4.8 4.8 0 0 0 7.9 3.8M2.5 6.8h6M2.5 9.2h6"/></svg>Amount range <span aria-hidden="true">▾</span></button>
+            <button class="btn btn-soft" type="button" data-action="filter" data-filter="status" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Status <span aria-hidden="true">▾</span></button>
+            <button class="btn btn-soft" type="button" data-action="filter" data-filter="date" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v10.5H3zM2.5 7h11M5 2v3M11 2v3"/></svg>Date range <span aria-hidden="true">▾</span></button>
+            <button class="btn btn-soft" type="button" data-action="filter" data-filter="amount" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 4.2A4.8 4.8 0 0 0 4.6 8a4.8 4.8 0 0 0 7.9 3.8M2.5 6.8h6M2.5 9.2h6"/></svg>Amount range <span aria-hidden="true">▾</span></button>
+          </div>
+            <div class="columns-box">
+              <button class="btn btn-soft" type="button" data-action="columns" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11v10h-11zM6.2 3v10M9.8 3v10"/></svg>Columns</button>
+              <div class="menu" id="columns-menu" hidden></div>
+            </div>
           </div>
         </div>
         <div class="chips" id="chips" hidden></div>
+        <div class="table-card">
         <div class="list">
           <table class="payments">
-            <colgroup><col style="width:40px"><col style="width:80px"><col style="width:22%"><col><col style="width:110px"><col style="width:156px"><col style="width:140px"></colgroup>
+            <colgroup><col style="width:40px"><col class="c-date" style="width:72px"><col style="width:150px"><col class="c-note"><col style="width:104px"><col class="c-status" style="width:144px"><col class="c-linked" style="width:128px"></colgroup>
             <thead>
-              <tr><th><input type="checkbox" id="check-all" aria-label="Select all"></th><th data-sort="date" aria-sort="none"><button type="button" data-action="sort" data-key="date">Date <span></span></button></th><th data-sort="payer" aria-sort="none"><button type="button" data-action="sort" data-key="payer">Payer <span></span></button></th><th>Note</th><th class="num" data-sort="amount" aria-sort="none"><button type="button" data-action="sort" data-key="amount">Amount <span></span></button></th><th>Status</th><th>Linked</th></tr>
+              <tr><th><input type="checkbox" id="check-all" aria-label="Select all"></th><th class="c-date" data-sort="date" aria-sort="none"><button type="button" data-action="sort" data-key="date">Date <span></span></button></th><th data-sort="payer" aria-sort="none"><button type="button" data-action="sort" data-key="payer">Payer <span></span></button></th><th class="c-note">Note</th><th class="num" data-sort="amount" aria-sort="none"><button type="button" data-action="sort" data-key="amount">Amount <span></span></button></th><th class="c-status">Status</th><th class="c-linked">Linked</th></tr>
             </thead>
             <tbody id="rows"></tbody>
           </table>
           <div id="list-message"></div>
+        </div>
+        <div class="table-foot" id="foot"></div>
         </div>
       </section>
 
       <aside class="panel" id="panel" aria-label="Payment details"></aside>
     </main>
     <div class="body expanded" id="expanded" hidden></div>
+    <main class="page-view" id="page-view" hidden></main>
+  </div>
   </div>
   <div class="toast" id="toast" hidden></div>
   <dialog id="dialog"></dialog>
@@ -70,6 +98,7 @@
   <script src="js/tools.js"></script>
   <script src="js/expanded.js"></script>
   <script src="js/states.js"></script>
+  <script src="js/shell.js"></script>
   <script>render(); if (loadState === 'loading') setTimeout(() => { loadState = null; render(); }, 4000);</script>
 </body>
 </html>

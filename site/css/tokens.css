@@ -26,12 +26,12 @@
   --color-status-done-text: #17663A;
   --color-status-error-bg: #FDECEA;
   --color-status-error-text: #B3261E;
-  --radius-badge: 8px;
-  --radius-control: 999px;
-  --radius-row: 12px;
-  --radius-card: 16px;
-  --radius-panel: 24px;
-  --radius-shell: 32px;
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-row: 0px;
+  --radius-card: 8px;
+  --radius-panel: 8px;
+  --radius-shell: 8px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

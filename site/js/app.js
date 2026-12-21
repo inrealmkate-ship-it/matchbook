@@ -60,12 +60,12 @@ function linkedLabel(p) {
 function rowHtml(p) {
   return `<tr data-id="${p.id}" aria-selected="${p.id === app.selected}" tabindex="${p.id === app.selected ? 0 : -1}">
     <td><input type="checkbox" data-check="${p.id}" ${app.checked.has(p.id) ? 'checked' : ''} aria-label="Select ${esc(p.payer)}, ${money(p.amount)}"></td>
-    <td>${day(p.date)}</td>
+    <td class="c-date">${day(p.date)}<span class="sub">${p.date.slice(0, 4)}</span></td>
     <td class="payer" title="${isDuplicate(p) ? 'Possible duplicate' : esc(p.payer)}">${isDuplicate(p) ? WARN : ''}${esc(p.payer)}</td>
-    <td class="muted">${esc(p.note)}</td>
+    <td class="c-note muted">${esc(p.note)}</td>
     <td class="num">${money(p.amount)}</td>
-    <td>${statusBadge(p.status)}</td>
-    <td class="muted">${linkedLabel(p)}</td>
+    <td class="c-status">${statusBadge(p.status)}</td>
+    <td class="c-linked">${linkedLabel(p)}<span class="sub">${p.links.map((l) => l.id).join(', ')}</span></td>
   </tr>`;
 }
 
