@@ -216,12 +216,12 @@ dialog .label { margin: var(--space-3) 0 var(--space-2); }
 /* The sum in the side panel: one column of amounts. */
 .sum { display: flex; flex-direction: column; border: 1px solid var(--color-border-default); border-radius: var(--radius-card); overflow: hidden; }
 .sum > .label { margin: 0; padding: var(--space-3) var(--space-3) 0; }
-.sum-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--space-2); align-items: start; padding: var(--space-3); border-top: 1px solid var(--color-border-default); }
+.sum-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: start; padding: var(--space-3); border-top: 1px solid var(--color-border-default); }
 .sum-row:first-child { border-top: 0; }
-.sum-row > span:nth-child(2) { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.sum-row .sign { font-weight: 600; }
+.sum-row > span:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .sum-row .value { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); font-variant-numeric: tabular-nums; }
 .sum-row.received { align-items: center; background: var(--color-bg-subtle); font-weight: 600; }
+.sum-row.received > span:first-child { color: var(--color-text-muted); }
 .sum-row.total { font-weight: 600; }
 .sum .remove { padding: 0; border: 0; background: none; color: var(--color-text-muted); font-size: var(--font-size-xs); text-decoration: underline; }
 .sum .difference { border-radius: 0; }
