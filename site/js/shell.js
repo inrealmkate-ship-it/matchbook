@@ -1,5 +1,5 @@
 // Side menu, pages, table footer with pages and columns.
-app.page = ['invoices', 'clients'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'queue';
+app.page = ['invoices', 'clients', 'profile'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'queue';
 app.sheet = 1; // page of the payment table
 app.perPage = 25;
 const hiddenColumns = new Set();
@@ -9,13 +9,14 @@ const COLUMNS = { date: 'Date', note: 'Note', status: 'Status', linked: 'Invoice
 ACTIONS.menu = () => document.body.classList.toggle('menu-open');
 ACTIONS['close-menu'] = () => document.body.classList.remove('menu-open');
 ACTIONS.go = (el) => {
+  // Each page has its own search.
+  if (app.page !== el.dataset.page) $('#search').value = '';
   app.page = el.dataset.page;
   app.mode = null;
   history.replaceState(null, '', app.page === 'queue' ? location.pathname + location.search : '#' + app.page);
   document.body.classList.remove('menu-open');
   render();
 };
-ACTIONS['open-client'] = (el) => { ACTIONS['pick-client'](el); ACTIONS.go({ dataset: { page: 'queue' } }); };
 
 /* ---------- Table pages ---------- */
 let allRows = [];
@@ -70,31 +71,6 @@ ACTIONS.columns = () => {
 };
 document.addEventListener('mousedown', (e) => { if (!e.target.closest('.columns-box')) $('#columns-menu').hidden = true; });
 
-/* ---------- Invoices and Clients pages ---------- */
-const clientName = (id) => DATA.clients.find((c) => c.id === id).name;
-const tableHtml = (head, rows, total) => `<p class="small">Total: ${total}</p><div class="table-card"><div class="list"><table class="payments plain">
-  <thead><tr>${head.map(([label, cls]) => `<th class="${cls || ''}">${label}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
-
-function invoicesHtml() {
-  const rows = [...DATA.invoices].sort((a, b) => b.date.localeCompare(a.date)).map((i) => {
-    const credit = i.type === 'credit';
-    const customer = i.customer || paymentsFor(i.id)[0]?.payer || '—';
-    return `<tr><td class="payer">${i.id}</td><td>${clientName(i.client)}</td><td>${esc(customer)}</td><td>${longDay(i.date)}</td><td class="num">${money(i.amount)}</td><td class="num">${credit ? '—' : money(openAmount(i))}</td><td>${credit ? '<span class="badge">Credit note</span>' : stateBadge(i)}</td></tr>`;
-  });
-  return tableHtml([['Invoice'], ['Client'], ['Customer'], ['Issued'], ['Amount', 'num'], ['Open', 'num'], ['State']], rows, `${rows.length} items`);
-}
-
-function clientsHtml() {
-  const rows = DATA.clients.map((c) => {
-    const payments = DATA.payments.filter((p) => p.client === c.id && p.amount > 0);
-    const open = DATA.invoices.filter((i) => i.client === c.id && i.type === 'invoice' && openAmount(i) > 0);
-    const done = payments.filter((p) => p.status === 'done').length;
-    const credit = payments.reduce((s, p) => s + extraOf(p), 0);
-    return `<tr><td class="payer"><button type="button" class="link" data-action="open-client" data-id="${c.id}">${c.name}</button></td><td class="num">${payments.length - done}</td><td class="num">${done}</td><td class="num">${open.length}</td><td class="num">${money(open.reduce((s, i) => s + openAmount(i), 0))}</td><td class="num">${money(credit)}</td></tr>`;
-  });
-  return tableHtml([['Client'], ['To do', 'num'], ['Done', 'num'], ['Open invoices', 'num'], ['Open amount', 'num'], ['Customer credit', 'num']], rows, `${rows.length} items`);
-}
-
 /* ---------- Draw ---------- */
 const drawScreen = render;
 render = () => {
@@ -102,10 +78,13 @@ render = () => {
   const queue = app.page === 'queue';
   $('.body').hidden = !queue;
   $('#page-view').hidden = queue;
-  $('#page-view').innerHTML = queue ? '' : app.page === 'invoices' ? invoicesHtml() : clientsHtml();
+  const pages = { invoices: invoicesHtml, clients: clientsHtml, profile: profileHtml };
+  $('#page-view').innerHTML = queue ? '' : pages[app.page]();
   $('.client-box').hidden = !queue;
-  $('.search').hidden = !queue;
-  const title = { queue: 'Work queue', invoices: 'Invoices', clients: 'Clients' }[app.page];
+  $('.search').hidden = app.page === 'profile';
+  $('#search').placeholder = { invoices: 'Search invoice, client, customer, date', clients: 'Search clients' }[app.page] || 'Search payer, note, amount, invoice';
+  $('.me').innerHTML = `${avatarHtml('')}<span>${esc(profile.name)}</span>`;
+  const title = { queue: 'Work queue', invoices: 'Invoices', clients: 'Clients', profile: 'My profile' }[app.page];
   $('#page-title').textContent = title;
   document.title = `Matchbook: ${title.toLowerCase()}`;
   document.querySelectorAll('[data-action="go"]').forEach((b) => b.setAttribute('aria-current', b.dataset.page === app.page ? 'page' : 'false'));
@@ -113,7 +92,6 @@ render = () => {
   const empty = !!$('#list-message').innerHTML || !!loadState;
   $('#foot').hidden = empty;
   $('#foot').innerHTML = empty ? '' : footHtml();
-  $('#item-count').textContent = loadState ? 'Total: …' : `Total: ${plural(allRows.length, 'item')}`;
   Object.keys(COLUMNS).forEach((key) => $('.table-card').classList.toggle(`hide-${key}`, hiddenColumns.has(key)));
   $('#columns-menu').innerHTML = Object.entries(COLUMNS).map(([key, label]) => `<label class="option"><input type="checkbox" data-column="${key}" ${hiddenColumns.has(key) ? '' : 'checked'}> ${label}</label>`).join('');
 };

@@ -105,6 +105,10 @@ const DATA = (() => {
     pay('northfield', '12-03', 'Borage Events', 'NS-87', 1350, [['NS-87', 1350]], { status: 'done', history: [{ action: 'Confirmed', who: 'Alex Kim', when: '5 Dec 2026, 09:18' }] }),
   ];
 
-  const clients = [{ id: 'juniper', name: 'Juniper Bakery' }, { id: 'harbor', name: 'Harbor Print Co' }, { id: 'northfield', name: 'Northfield Studio' }];
+  const clients = [
+    { id: 'juniper', name: 'Juniper Bakery', since: '2024-03-11', contact: 'Mara Lind', email: 'mara@juniperbakery.example', about: 'A neighbourhood bakery that also supplies cafes, grocers and offices.' },
+    { id: 'harbor', name: 'Harbor Print Co', since: '2025-01-20', contact: 'Theo Brandt', email: 'theo@harborprint.example', about: 'A print shop for menus, posters and packaging.' },
+    { id: 'northfield', name: 'Northfield Studio', since: '2026-06-02', contact: 'Ines Moreau', email: 'ines@northfield.example', about: 'A small design studio working on a monthly or project basis.' },
+  ];
   return { clients, invoices, payments };
 })();

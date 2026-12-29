@@ -17,25 +17,24 @@
       <button type="button" data-action="go" data-page="queue" title="Work queue"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>Work queue</span></button>
       <button type="button" data-action="go" data-page="invoices" title="Invoices"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-2-1.3L8 14l-2-1.3L4 14zM6 5.5h4M6 8.5h4"/></svg><span>Invoices</span></button>
       <button type="button" data-action="go" data-page="clients" title="Clients"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 13c.5-2.5 2-3.7 4-3.7s3.5 1.2 4 3.7M10.5 3.5a2.3 2.3 0 0 1 0 4.2M12 9.6c1.2.5 1.8 1.6 2 3.4"/></svg><span>Clients</span></button>
+      <button type="button" class="me" data-action="go" data-page="profile" title="My profile"></button>
   </nav>
   <div class="scrim" data-action="close-menu"></div>
   <div class="app">
-    <header class="topbar">
+    <div class="page-head">
       <button type="button" class="menu-button" data-action="menu" aria-label="Show or hide menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+      <h1 id="page-title">Work queue</h1>
+      <div class="head-tools">
       <label class="search">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
         <span class="sr-only">Search</span>
         <input id="search" type="search" placeholder="Search payer, note, amount, invoice">
         <kbd>/</kbd>
       </label>
-      <span class="user" title="Signed in">AK</span>
-    </header>
-
-    <div class="page-head">
-      <h1 id="page-title">Work queue</h1>
       <div class="client-box">
         <button class="btn client" id="client" type="button" data-action="clients" aria-haspopup="listbox" aria-expanded="false">Juniper Bakery</button>
         <div class="menu" id="client-menu" role="listbox" aria-label="Client" hidden></div>
+      </div>
       </div>
     </div>
 
@@ -50,7 +49,6 @@
           </div>
         </div>
         <div class="table-bar">
-          <span class="small" id="item-count"></span>
           <div class="table-tools">
           <div class="bulk" id="bulk" hidden><strong id="bulk-count"></strong><button class="btn btn-primary" type="button" data-action="bulk">Confirm selected</button></div>
           <div class="filters" id="filters">
@@ -87,6 +85,7 @@
   </div>
   <div class="toast" id="toast" hidden></div>
   <dialog id="dialog"></dialog>
+  <dialog id="client-card" aria-label="Client"></dialog>
   <div class="popover" id="popover" role="dialog" aria-label="Filter" hidden></div>
   <button class="help" type="button" data-action="shortcuts" aria-label="Keyboard shortcuts">?</button>
   <p class="sr-only" id="live" aria-live="polite"></p>
@@ -96,6 +95,8 @@
   <script src="js/tools.js"></script>
   <script src="js/states.js"></script>
   <script src="js/shell.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/language.js"></script>
   <script>render(); if (loadState === 'loading') setTimeout(() => { loadState = null; render(); }, 4000);</script>
 </body>
 </html>
