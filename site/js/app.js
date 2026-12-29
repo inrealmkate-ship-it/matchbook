@@ -166,8 +166,8 @@ function panelHtml(p) {
   } else if (p.candidates) {
     body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow(invoice(id), openAmount(invoice(id)), addButton(id), olderLabel(p.candidates, id))).join('')}</div>`;
     if (p.status !== 'done') {
-      if (p.asked) body += notice(`Asked ${esc(p.payer)}, waiting for answer · ${p.asked}`);
-      body += `<button class="btn" data-action="ask-customer">${p.asked ? 'Ask again' : 'Ask customer'}</button>`;
+      if (p.asked) body += notice(`Message to ${esc(p.payer)} copied ${p.asked}. Waiting for answer.`);
+      body += `<button class="btn" data-action="ask-customer">${p.asked ? 'Copy again' : 'Ask customer'}</button>`;
     }
   } else if (blocked) {
     const by = paymentsFor(blocked.id).find((o) => o.status === 'done');
