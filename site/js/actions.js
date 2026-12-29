@@ -11,7 +11,7 @@ const leftCount = () => mine().filter((p) => p.status !== 'done').length;
 const announce = (text) => { $('#live').textContent = text; };
 
 // A copy of the parts of a payment that actions can change, so Undo can put them back.
-const snapshot = (p) => ({ id: p.id, status: p.status, links: p.links.map((l) => ({ ...l })), history: [...p.history], writeOff: p.writeOff });
+const snapshot = (p) => ({ id: p.id, status: p.status, links: p.links.map((l) => ({ ...l })), history: [...p.history], writeOff: p.writeOff, asked: p.asked });
 const restore = (saved) => saved.forEach((s) => Object.assign(payment(s.id), s));
 
 let toastTimer;
@@ -34,6 +34,8 @@ function dialog(title, bodyHtml, label, onOk) {
 }
 // Enter confirms a dialog from anywhere in it, except on a button.
 $('#dialog').addEventListener('keydown', (e) => {
+  // In a message box, keys write text.
+  if (e.target.matches('textarea')) return;
   // Left and right move between the buttons, up and down go back to the choices.
   const buttons = [...$('#dialog').querySelectorAll('button[value]')];
   if (buttons.length && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
@@ -212,7 +214,7 @@ function searchResults(query, everyone) {
     && (!q || `${i.id} ${i.customer || ''} ${(i.amount / 100).toFixed(2)}`.toLowerCase().includes(q)));
   return found.map((i) => {
     const paid = openAmount(i) === 0;
-    return `<div class="item"><div class="item-row"><strong>${i.id}</strong><strong>${money(i.amount)}</strong></div>
+    return `<div class="item"><div class="item-row">${invoiceLink(i.id)}<strong>${money(i.amount)}</strong></div>
       <p class="muted small">${esc(i.customer || 'Customer invoice')} · Open ${money(openAmount(i))}</p>
       <div class="item-row">${stateBadge(i)}${paid ? '<span class="small">Already paid. Reopen it to link again.</span>' : `<button class="btn btn-ghost" data-action="add-link" data-invoice="${i.id}">Add</button>`}</div></div>`;
   }).join('') || '<p class="muted">No invoices found.</p>';
