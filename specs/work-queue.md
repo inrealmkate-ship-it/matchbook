@@ -57,7 +57,7 @@ The sum is one block with all amounts in one right-hand column:
 
 **Invoice document:** clicking an invoice number (side panel, "Add invoice" results, Invoices page) opens a pop-up without leaving the page. Left: the document as issued, in Portuguese, with the usual parts of a Portuguese invoice (seller, buyer, tax numbers, dates, lines, VAT, total, ATCUD and QR code). It is a made-up sample with no tax value. Right: the data read from it (number, seller, buyer, dates, VAT, total, open amount, comment). "Add" links the invoice to the selected payment when that is possible. If there is no document, the pop-up says so and still shows the data.
 
-**Ask customer:** shown when there are several possible invoices and none is linked. It opens a ready message to the payer, which the user can edit. "Send" is pretend: nothing leaves the browser. The payment stays "To check", the panel shows "Asked [payer], waiting for answer" with the date, History records it, and Undo takes it back.
+**Ask customer:** shown when there are several possible invoices and none is linked. It opens a ready message to the payer, which the user can edit. "Copy message" copies it, so the user can paste it into email, WhatsApp or whatever that payer uses. The product sends nothing itself. The payment stays "To check", the panel shows "Message to [payer] copied [date]. Waiting for answer.", History records it, and Undo takes that note back. If copying fails, the text is selected for copying by hand.
 
 **Older:** among possible invoices, the one issued first is labelled "Older" (or "Oldest" when there are more than two). Nothing is selected automatically.
 

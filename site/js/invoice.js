@@ -86,11 +86,22 @@ ACTIONS['ask-customer'] = () => {
   if (!p?.candidates || offline) return;
   const choices = p.candidates.map((id) => `${id} (${longDay(invoice(id).date)})`).join(' or ');
   const message = `Hello,\n\nWe received ${money(p.amount)} on ${longDay(p.date)}. Is it for ${choices}?\n\nThank you`;
-  dialog(`Ask ${esc(p.payer)}`, `<label class="field">Message<textarea id="ask-message" rows="7">${esc(message)}</textarea></label>
-    <p class="muted small">This is a prototype. Nothing is really sent.</p>`, 'Send', () => {
-    change([p], (x) => {
-      x.asked = day(new Date().toLocaleDateString('en-CA'));
-      x.history = [{ action: `Asked ${x.payer}`, who: ME, when: now() }, ...x.history];
-    }, () => 'Message saved as sent');
-  });
+  dialog(`Ask ${esc(p.payer)}`, `<label class="field">Message<textarea id="ask-message" rows="7">${esc(message)}</textarea></label>`,
+    'Copy message', () => copyMessage(p, $('#ask-message').value));
 };
+
+// The user pastes the message into email, WhatsApp or whatever this payer uses.
+async function copyMessage(p, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    ACTIONS['ask-customer']();
+    $('#ask-message').value = text;
+    $('#ask-message').select();
+    return toast('Could not copy. Copy the selected text yourself.');
+  }
+  change([p], (x) => {
+    x.asked = day(new Date().toLocaleDateString('en-CA'));
+    x.history = [{ action: `Copied a message to ${x.payer}`, who: ME, when: now() }, ...x.history];
+  }, () => 'Message copied');
+}

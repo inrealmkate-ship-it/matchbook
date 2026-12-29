@@ -33,12 +33,11 @@ const WORDS = [
   ['Search payer, note, amount, invoice', 'Buscar pagador, nota, importe, factura', 'Chercher payeur, note, montant, facture'],
   ['Search invoice, client, customer, date', 'Buscar factura, cliente, comprador, fecha', 'Chercher facture, client, acheteur, date'],
   ['Search clients', 'Buscar clientes', 'Chercher des clients'],
-  ['Ask customer', 'Preguntar al comprador', 'Demander à l’acheteur'], ['Ask again', 'Preguntar otra vez', 'Redemander'],
-  ['Send', 'Enviar', 'Envoyer'], ['Message', 'Mensaje', 'Message'], ['Older', 'Más antigua', 'Plus ancienne'], ['Oldest', 'La más antigua', 'La plus ancienne'],
+  ['Ask customer', 'Preguntar al comprador', 'Demander à l’acheteur'], ['Copy again', 'Copiar otra vez', 'Recopier'],
+  ['Copy message', 'Copiar mensaje', 'Copier le message'], ['Message copied', 'Mensaje copiado', 'Message copié'], ['Message', 'Mensaje', 'Message'], ['Older', 'Más antigua', 'Plus ancienne'], ['Oldest', 'La más antigua', 'La plus ancienne'],
   ['Read from the invoice', 'Datos de la factura', 'Données de la facture'], ['Number', 'Número', 'Numéro'], ['Seller', 'Vendedor', 'Vendeur'],
   ['Due', 'Vence', 'Échéance'], ['Order number', 'Número de pedido', 'Numéro de commande'], ['Add to payment', 'Añadir al pago', 'Ajouter au paiement'],
   ['No document attached to this invoice.', 'Esta factura no tiene documento.', 'Aucun document joint à cette facture.'],
-  ['This is a prototype. Nothing is really sent.', 'Es un prototipo. No se envía nada.', 'Ceci est un prototype. Rien n’est envoyé.'],
 ];
 
 // Sentences with a number or name inside.
