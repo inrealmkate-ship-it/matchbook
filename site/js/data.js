@@ -17,7 +17,7 @@ const DATA = (() => {
 
     inv('INV-1057', 'juniper', '12-04', 800), inv('INV-1058', 'juniper', '12-01', 210), inv('INV-1059', 'juniper', '12-02', 340),
     inv('INV-1060', 'juniper', '12-03', 450), inv('INV-1061', 'juniper', '11-25', 4800),
-    inv('INV-1062', 'juniper', '12-05', 675, { customer: 'Sorrel Garden Centre' }), inv('INV-1063', 'juniper', '12-06', 1300),
+    inv('INV-1062', 'juniper', '12-05', 675, { customer: 'Sorrel Garden Centre' }), inv('INV-1063', 'juniper', '12-06', 1300, { customer: 'Linden Studio' }),
     inv('INV-1064', 'juniper', '11-22', 1200), inv('INV-1065', 'juniper', '11-23', 960),
 
     inv('HP-203', 'harbor', '12-03', 420), inv('HP-204', 'harbor', '12-03', 380), inv('HP-205', 'harbor', '11-27', 2600),

@@ -83,11 +83,14 @@ function dueFor(p, i) {
   return i.amount - earlier.reduce((sum, o) => sum + o.links.find((l) => l.id === i.id).amount, 0);
 }
 
+// An invoice number that opens its document.
+const invoiceLink = (id) => `<button type="button" class="invoice-link" data-action="view-invoice" data-invoice="${id}" aria-haspopup="dialog">${id}</button>`;
+
 // One line of the sum. Every amount sits in the same right-hand column.
 function sumRow(i, amount, action, extra = '') {
   const before = i.type !== 'credit' && amount !== i.amount ? ` · ${money(i.amount - amount)} of ${money(i.amount)} paid before` : '';
   return `<div class="sum-row">
-    <span><strong>${i.id}</strong><span class="muted small">${i.type === 'credit' ? 'Credit note' : 'Issued'} ${day(i.date)}${before}</span>${extra}</span>
+    <span>${invoiceLink(i.id)}<span class="muted small">${i.type === 'credit' ? 'Credit note' : 'Issued'} ${day(i.date)}${before}</span>${extra}</span>
     <span class="value"><strong>${money(amount)}</strong>${action}</span></div>`;
 }
 
@@ -127,6 +130,14 @@ function resultHtml(p, balance) {
   return `<div class="difference ${kind}" role="status"><div class="item-row"><strong>${title}</strong><strong>${value}</strong></div>${help ? `<span class="small">${help}</span>` : ''}</div>`;
 }
 
+// Marks the invoice issued first, when the dates differ.
+function olderLabel(ids, id) {
+  const dates = ids.map((x) => invoice(x).date);
+  const first = [...dates].sort()[0];
+  if (invoice(id).date !== first || dates.every((d) => d === first)) return '';
+  return `<span class="badge">${ids.length > 2 ? 'Oldest' : 'Older'}</span>`;
+}
+
 // Earlier payments for the same invoices.
 function paidLines(p) {
   return p.links.filter((l) => invoice(l.id).type === 'invoice').map((link) => paymentsFor(link.id)
@@ -135,7 +146,7 @@ function paidLines(p) {
 }
 
 const notice = (text) => `<p class="notice" role="note">${text}</p>`;
-const historyHtml = (p) => p.history.map((h) => `<p>${h.action} by ${esc(h.who)}<br><span class="muted small">${h.when}</span></p>`).join('');
+const historyHtml = (p) => p.history.map((h) => `<p>${esc(h.action)} by ${esc(h.who)}<br><span class="muted small">${h.when}</span></p>`).join('');
 
 // Buttons under the panel. actions.js replaces this with working ones.
 let panelActions = () => '';
@@ -153,7 +164,11 @@ function panelHtml(p) {
   if (p.links.length) {
     body += sumHtml(p) + paidLines(p);
   } else if (p.candidates) {
-    body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow(invoice(id), openAmount(invoice(id)), addButton(id))).join('')}</div>`;
+    body += `<div class="sum">${receivedRow(p)}<p class="label">${p.candidates.length} possible invoices. None selected</p>${p.candidates.map((id) => sumRow(invoice(id), openAmount(invoice(id)), addButton(id), olderLabel(p.candidates, id))).join('')}</div>`;
+    if (p.status !== 'done') {
+      if (p.asked) body += notice(`Asked ${esc(p.payer)}, waiting for answer · ${p.asked}`);
+      body += `<button class="btn" data-action="ask-customer">${p.asked ? 'Ask again' : 'Ask customer'}</button>`;
+    }
   } else if (blocked) {
     const by = paymentsFor(blocked.id).find((o) => o.status === 'done');
     body += `<div class="sum">${receivedRow(p)}${sumRow(blocked, blocked.amount, '', stateBadge(blocked))}</div>

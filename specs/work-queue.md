@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 10
+Status: draft 11
 
 ## 1. Purpose
 
@@ -54,6 +54,12 @@ The sum is one block with all amounts in one right-hand column:
 **Clients page:** search in the header. Clicking a client opens a pop-up and stays on the page: logo, description, client since, contact, open invoices and amount, payments to check and done, customer credit, average days to pay, oldest unpaid invoices, a private note, "Open work queue".
 
 **My profile:** upload or remove a photo, change name, work email (shown, not editable), language (English, Spanish, French). Saved in the browser. Names, notes, dates and some longer messages stay in English.
+
+**Invoice document:** clicking an invoice number (side panel, "Add invoice" results, Invoices page) opens a pop-up without leaving the page. Left: the document as issued, in Portuguese, with the usual parts of a Portuguese invoice (seller, buyer, tax numbers, dates, lines, VAT, total, ATCUD and QR code). It is a made-up sample with no tax value. Right: the data read from it (number, seller, buyer, dates, VAT, total, open amount, comment). "Add" links the invoice to the selected payment when that is possible. If there is no document, the pop-up says so and still shows the data.
+
+**Ask customer:** shown when there are several possible invoices and none is linked. It opens a ready message to the payer, which the user can edit. "Send" is pretend: nothing leaves the browser. The payment stays "To check", the panel shows "Asked [payer], waiting for answer" with the date, History records it, and Undo takes it back.
+
+**Older:** among possible invoices, the one issued first is labelled "Older" (or "Oldest" when there are more than two). Nothing is selected automatically.
 
 **Radio buttons:** one circle with a dot. Mouse and keyboard look the same.
 
@@ -137,7 +143,7 @@ Confirm and Reject buttons show their keys. The button that Enter will press is 
 
 ## 7. Expanded view
 
-Removed for now. It may return with real invoice documents.
+Removed. The invoice pop-up (section 4) shows the document instead.
 
 ## 8. Checking a match
 
@@ -154,7 +160,7 @@ The user can verify everything without trusting the suggestion. All linked items
 | C5 | Small shortfall, such as a bank fee (985 for 1,000) | Difference 15. Confirm asks: still owed, or do not collect |
 | C6 | Overpayment (850 for 800) | "50 extra". Can stay as unused credit |
 | C7 | Credit note applies (invoice 800, credit 50, payment 750) | Credit note listed, difference 0 |
-| C8 | Two invoices with the same amount | To check, both offered as candidates, none preselected |
+| C8 | Two invoices with the same amount | To check, both offered as candidates, none preselected. The user can open each document, see which is older, and ask the customer |
 | C9 | Possible duplicate payment (same payer, amount, date) | Warning on both rows |
 | C10 | New payment points to an invoice that is already paid | Payment stays in To do, because it still has no match. Warning; the invoice cannot be linked again without reopening |
 | C11 | No matching invoice | To check, "No invoice found", with Add invoice |

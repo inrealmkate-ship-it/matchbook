@@ -34,7 +34,7 @@ function invoicesHtml() {
   }).sort((a, b) => (amountSort ? (a.amount - b.amount) * amountSort : b.date.localeCompare(a.date)));
   const rows = list.map((i) => {
     const credit = i.type === 'credit';
-    return `<tr><td class="payer">${i.id}</td><td>${clientName(i.client)}</td><td>${esc(customerOf(i))}</td><td>${longDay(i.date)}</td><td class="num">${money(i.amount)}</td><td class="num">${credit ? '—' : money(openAmount(i))}</td><td>${credit ? '<span class="badge">Credit note</span>' : stateBadge(i)}</td></tr>`;
+    return `<tr><td class="payer">${invoiceLink(i.id)}</td><td>${clientName(i.client)}</td><td>${esc(customerOf(i))}</td><td>${longDay(i.date)}</td><td class="num">${money(i.amount)}</td><td class="num">${credit ? '—' : money(openAmount(i))}</td><td>${credit ? '<span class="badge">Credit note</span>' : stateBadge(i)}</td></tr>`;
   });
   const calendar = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v10.5H3zM2.5 7h11M5 2v3M11 2v3"/></svg>';
   const chip = issued.from ? `<div class="chips"><button class="chip" data-action="clear-issued">Issued: ${day(issued.from)} to ${day(issued.to)} ✕</button></div>` : '';

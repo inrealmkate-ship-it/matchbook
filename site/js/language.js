@@ -33,6 +33,12 @@ const WORDS = [
   ['Search payer, note, amount, invoice', 'Buscar pagador, nota, importe, factura', 'Chercher payeur, note, montant, facture'],
   ['Search invoice, client, customer, date', 'Buscar factura, cliente, comprador, fecha', 'Chercher facture, client, acheteur, date'],
   ['Search clients', 'Buscar clientes', 'Chercher des clients'],
+  ['Ask customer', 'Preguntar al comprador', 'Demander à l’acheteur'], ['Ask again', 'Preguntar otra vez', 'Redemander'],
+  ['Send', 'Enviar', 'Envoyer'], ['Message', 'Mensaje', 'Message'], ['Older', 'Más antigua', 'Plus ancienne'], ['Oldest', 'La más antigua', 'La plus ancienne'],
+  ['Read from the invoice', 'Datos de la factura', 'Données de la facture'], ['Number', 'Número', 'Numéro'], ['Seller', 'Vendedor', 'Vendeur'],
+  ['Due', 'Vence', 'Échéance'], ['Order number', 'Número de pedido', 'Numéro de commande'], ['Add to payment', 'Añadir al pago', 'Ajouter au paiement'],
+  ['No document attached to this invoice.', 'Esta factura no tiene documento.', 'Aucun document joint à cette facture.'],
+  ['This is a prototype. Nothing is really sent.', 'Es un prototipo. No se envía nada.', 'Ceci est un prototype. Rien n’est envoyé.'],
 ];
 
 // Sentences with a number or name inside.
@@ -44,6 +50,7 @@ const PATTERNS = [
   [/^Customer still owes (.+)$/, 'El comprador aún debe $1', 'L’acheteur doit encore $1'],
   [/^(\S+) stays partly paid$/, '$1 queda pagada en parte', '$1 reste payée en partie'],
   [/^(.+) is missing$/, 'Faltan $1', 'Il manque $1'],
+  [/^VAT (\d+)%$/, 'IVA $1 %', 'TVA $1 %'],
   [/^Issued (\d.+)$/, 'Emitida el $1', 'Émise le $1'],
   [/^Client since (.+)$/, 'Cliente desde $1', 'Client depuis $1'],
 ];
