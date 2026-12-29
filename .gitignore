@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.local
 dist/
+
+# Local reference file, kept off GitHub
+portfolio/example.html
