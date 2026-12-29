@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 9
+Status: draft 10
 
 ## 1. Purpose
 
@@ -27,11 +27,13 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 **Top bar:** dark. Menu button, search, and the signed-in person's initials.
 
-**Page header:** page title on the left, client selector on the right.
+**Frame:** no top bar. Menu on the left: Work queue, Invoices, Clients, and at the bottom the signed-in person (opens My profile).
+
+**Page header:** large page title (heading font) on the left. On the right: search, then the client selector.
 
 **Client selector and tabs:** the selector is in the page header, tabs are under it. The selector reads "Client: name": it is the business whose bank account we are looking at. To do, Done, each with a count. They look like tabs (underline on the selected one), not like buttons.
 
-**Table toolbar:** "Total: N items" on the left. On the right: Status, Date range, Amount range, Columns. Small soft-gray buttons with an icon.
+**Table toolbar:** on the right: Status, Date range, Amount range, Columns. Small soft-gray buttons with an icon.
 
 **Table:** bordered, with a shaded header row and a line between rows. Columns: checkbox, date (with year below), paid by (who sent the money to the client), note, amount, status, invoices (count, with invoice numbers below). Widths are shares of the table, so wide screens have no large gap. "Columns" shows or hides date, note, status and invoices.
 
@@ -47,7 +49,13 @@ The sum is one block with all amounts in one right-hand column:
 
  If the invoice is made out to another name than the payer, a notice says so.
 
-**Invoices and Clients pages:** simple read-only tables in the same style.
+**Invoices page:** search in the header (invoice, client, customer, date, amount, state). The "Issued" header has a calendar to pick dates. The "Amount" header has an arrow to sort smallest or largest first.
+
+**Clients page:** search in the header. Clicking a client opens a pop-up and stays on the page: logo, description, client since, contact, open invoices and amount, payments to check and done, customer credit, average days to pay, oldest unpaid invoices, a private note, "Open work queue".
+
+**My profile:** upload or remove a photo, change name, work email (shown, not editable), language (English, Spanish, French). Saved in the browser. Names, notes, dates and some longer messages stay in English.
+
+**Radio buttons:** one circle with a dot. Mouse and keyboard look the same.
 
 ## 5. Statuses
 

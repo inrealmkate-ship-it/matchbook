@@ -55,6 +55,7 @@ const POPOVERS = {
   status: () => '<p class="label">Show payments with status</p>' + ['suggested', 'check'].map((s) =>
     `<label class="option"><input type="checkbox" value="${s}" ${draft.statuses.includes(s) ? 'checked' : ''}> ${STATUS[s]}</label>`).join(''),
   date: calendarHtml,
+  issued: calendarHtml,
   amount: () => `<p class="label">Amount</p><div class="range"><label class="field">From (€)<input type="number" min="0" id="min" value="${draft.min}"></label><label class="field">To (€)<input type="number" min="0" id="max" value="${draft.max}"></label></div>`,
 };
 
@@ -73,7 +74,7 @@ ACTIONS.filter = (el) => {
   if (openName === name) return closePopover();
   closePopover();
   openName = name;
-  draft = { ...filters, statuses: [...filters.statuses] };
+  draft = name === 'issued' ? { ...noFilters(), ...issued } : { ...filters, statuses: [...filters.statuses] };
   el.setAttribute('aria-expanded', 'true');
   const box = $('#popover');
   box.hidden = false;
@@ -97,6 +98,11 @@ ACTIONS.quick = (el) => {
   drawPopover();
 };
 ACTIONS['apply-filter'] = () => {
+  if (openName === 'issued') {
+    issued = { from: draft.from, to: draft.to || draft.from };
+    closePopover();
+    return render();
+  }
   if (openName === 'status') draft.statuses = [...$('#popover').querySelectorAll('input:checked')].map((i) => i.value);
   if (openName === 'amount') { draft.min = $('#min').value; draft.max = $('#max').value; }
   if (openName === 'date' && draft.from && !draft.to) draft.to = draft.from;
@@ -105,6 +111,7 @@ ACTIONS['apply-filter'] = () => {
   render();
 };
 ACTIONS['clear-filter'] = () => {
+  if (openName === 'issued') issued = { from: '', to: '' };
   if (openName === 'status') filters.statuses = [];
   if (openName === 'date') filters.from = filters.to = '';
   if (openName === 'amount') filters.min = filters.max = '';
@@ -172,7 +179,7 @@ function move(step) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if ($('#dialog').open) return;
+  if (document.querySelector('dialog[open]')) return;
   const typing = e.target.matches('input, select, textarea') && e.target.type !== 'checkbox';
   if (e.key === 'Escape') {
     if (openName) return closePopover();
