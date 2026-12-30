@@ -1,6 +1,6 @@
 # Spec: Work queue
 
-Status: draft 11
+Status: draft 12
 
 ## 1. Purpose
 
@@ -23,11 +23,7 @@ Someone who matches payments: an accountant at a firm with many client businesse
 
 ## 4. Layout
 
-**Side menu:** dark, on the left. Logo (client firm's brand) on top, then Work queue, Invoices, Clients, each with an icon. It is always open on wide screens. On narrow screens a menu button opens it over the page.
-
-**Top bar:** dark. Menu button, search, and the signed-in person's initials.
-
-**Frame:** no top bar. Menu on the left: Work queue, Invoices, Clients, and at the bottom the signed-in person (opens My profile).
+**Frame:** no top bar. A dark side menu on the left, with the logo (client firm's brand) on top and the signed-in person at the bottom (opens My profile). It is always open on wide screens. On narrow screens a menu button opens it over the page. The items, the count and the dot are in [navigation.md](navigation.md).
 
 **Page header:** large page title (heading font) on the left. On the right: search, then the client selector.
 
@@ -206,7 +202,7 @@ The user can verify everything without trusting the suggestion. All linked items
 
 ## 14. Separate specs
 
-Drag to match, reasons for differences, dashboard, AI helper. Not planned: file upload, logins.
+Drag to match, reasons for differences, AI helper. Already written: [navigation](navigation.md), [dashboard](dashboard.md), [month-end close](month-end-close.md). Not planned: file upload, logins.
 
 ## 15. Decisions
 

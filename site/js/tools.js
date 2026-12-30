@@ -12,6 +12,7 @@ const normalRows = visibleRows;
 visibleRows = () => {
   let rows = normalRows().filter((p) => (!search() || searchText(p).includes(search()))
     && (app.tab === 'done' || !filters.statuses.length || filters.statuses.includes(p.status))
+    && (!filters.ids || filters.ids.has(p.id)) // set by the slide-in panel
     && (!filters.from || p.date >= filters.from) && (!filters.to || p.date <= filters.to)
     && (!filters.min || p.amount >= filters.min * 100) && (!filters.max || p.amount <= filters.max * 100));
   if (sort) {
@@ -91,8 +92,8 @@ ACTIONS['pick-day'] = (el) => {
 };
 ACTIONS.month = (el) => { calendarMonth = Math.min(11, Math.max(0, calendarMonth + Number(el.dataset.step))); drawPopover(); };
 ACTIONS.quick = (el) => {
-  // The sample data is from December 2026, so "today" is fixed at 16 December.
-  const range = { month: ['2026-12-01', '2026-12-31'], last: ['2026-11-01', '2026-11-30'], 30: ['2026-11-17', '2026-12-16'] }[el.dataset.range];
+  // "Last 30 days" counts back from the demo's fixed today.
+  const range = { month: ['2026-12-01', '2026-12-31'], last: ['2026-11-01', '2026-11-30'], 30: [addDays(TODAY, -29), TODAY] }[el.dataset.range];
   [draft.from, draft.to] = range;
   calendarMonth = Number(range[0].slice(5, 7)) - 1;
   drawPopover();
@@ -185,12 +186,14 @@ document.addEventListener('keydown', (e) => {
     if (openName) return closePopover();
     if (!$('#client-menu').hidden) { $('#client-menu').hidden = true; return; }
     if (app.mode) return ACTIONS.cancel();
+    if (app.drawer) return closeDrawer();
     $('#search').value = '';
     $('#search').blur();
     return render();
   }
-  if (typing || app.page !== 'queue') return;
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+  if (typing) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && ['queue', 'dashboard', 'month'].includes(app.page)) { e.preventDefault(); return undo(); }
+  if (app.page !== 'queue' && !app.drawer) return;
   if (e.metaKey || e.ctrlKey || e.altKey || openName) return;
   if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }

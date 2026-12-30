@@ -1,6 +1,15 @@
 // Spanish and French for the interface. Names, notes and dates stay as they are.
 const WORDS = [
   // English, Spanish, French
+  ['Dashboard', 'Panel', 'Tableau de bord'], ['Month-end close', 'Cierre de mes', 'Clôture mensuelle'],
+  ['Cash in: expected and received', 'Cobros: previstos y recibidos', 'Encaissements : attendus et reçus'],
+  ['Expected', 'Previsto', 'Attendu'], ['Received', 'Recibido', 'Reçu'], ['Show as a table', 'Ver como tabla', 'Voir en tableau'],
+  ['Payments left to do', 'Pagos pendientes', 'Paiements à traiter'], ['Payments', 'Pagos', 'Paiements'], ['Money', 'Importe', 'Montant'],
+  ['Ready to confirm', 'Listos para confirmar', 'Prêts à confirmer'], ['Blockers', 'Bloqueos', 'Points bloquants'], ['Blocker', 'Bloqueo', 'Bloquant'],
+  ['What it needs', 'Qué falta', 'Ce qu’il manque'], ['Possible duplicate', 'Posible duplicado', 'Doublon possible'],
+  ['No invoice linked', 'Sin factura vinculada', 'Aucune facture liée'], ['Choose an invoice', 'Elegir factura', 'Choisir une facture'],
+  ['Amounts differ', 'Importes distintos', 'Montants différents'], ['Month', 'Mes', 'Mois'], ['Difference', 'Diferencia', 'Écart'],
+  ['Dismiss', 'Descartar', 'Masquer'],
   ['Work queue', 'Cola de trabajo', 'File de travail'], ['Invoices', 'Facturas', 'Factures'], ['Clients', 'Clientes', 'Clients'], ['My profile', 'Mi perfil', 'Mon profil'],
   ['To do', 'Pendiente', 'À faire'], ['Done', 'Hecho', 'Terminé'], ['Status', 'Estado', 'Statut'], ['State', 'Estado', 'État'],
   ['Date range', 'Fechas', 'Période'], ['Amount range', 'Importes', 'Montants'], ['Columns', 'Columnas', 'Colonnes'],
@@ -54,21 +63,22 @@ const PATTERNS = [
   [/^Client since (.+)$/, 'Cliente desde $1', 'Client depuis $1'],
 ];
 
-function translate(text) {
+function translate(text, isButton) {
   const column = { es: 1, fr: 2 }[profile.language];
   const core = text.trim();
   if (!column || !core) return text;
   const word = WORDS.find((w) => w[0] === core);
+  if (core === 'Open' && isButton) return text.replace(core, ['Abrir', 'Ouvrir'][column - 1]);
   if (word) return text.replace(core, word[column]);
   const pattern = PATTERNS.find((p) => p[0].test(core));
   return pattern ? text.replace(core, core.replace(pattern[0], pattern[column])) : text;
 }
 
 // Remember the English text, so switching back works.
-function swap(holder, key, current, write) {
+function swap(holder, key, current, write, isButton) {
   const memory = holder.words || (holder.words = {});
   if (!memory[key] || memory[key].shown !== current) memory[key] = { en: current };
-  memory[key].shown = translate(memory[key].en);
+  memory[key].shown = translate(memory[key].en, isButton);
   if (memory[key].shown !== current) write(memory[key].shown);
 }
 
@@ -76,7 +86,7 @@ function translatePage() {
   document.documentElement.lang = profile.language;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.parentElement.closest('script, textarea, option')) swap(node, 'text', node.nodeValue, (v) => { node.nodeValue = v; });
+    if (!node.parentElement.closest('script, textarea, option')) swap(node, 'text', node.nodeValue, (v) => { node.nodeValue = v; }, node.parentElement.tagName === 'BUTTON');
   }
   document.querySelectorAll('[placeholder]').forEach((el) => swap(el, 'placeholder', el.placeholder, (v) => { el.placeholder = v; }));
 }
