@@ -15,10 +15,12 @@ Matchbook matches bank payments to invoices. It is built for accounting firms th
 - Decide what happens with a shortfall or an overpayment, so a difference is never accepted by accident
 - Browse with a side menu, table pages and a column picker
 - Look up all invoices and clients on their own pages
+- See expected and received money and what is left to match on the **Dashboard**
+- Close a month, and look back at closed months, in **Month-end close**
 - Search, filter and sort
 - Use the mouse, or keyboard shortcuts (press `?` to see them)
 
-The app opens with sample data. Changes reset when you reload the page.
+The app acts as if today is 28 December 2026. It opens with sample data. Changes reset when you reload the page.
 
 ## Situations to try
 
@@ -32,12 +34,15 @@ The app opens with sample data. Changes reset when you reload the page.
 | Save error (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=save-error) |
 | Someone else confirmed first (confirm once) | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=conflict) |
 | One client only | [open](https://inrealmkate-ship-it.github.io/matchbook/?state=one-client) |
+| Early in the month | [open](https://inrealmkate-ship-it.github.io/matchbook/?today=2026-12-10#dashboard) |
+| New month, not closed | [open](https://inrealmkate-ship-it.github.io/matchbook/?today=2027-01-04#dashboard) |
+| Month ready to close | [open](https://inrealmkate-ship-it.github.io/matchbook/?today=2027-01-04&state=all-done#month) |
 | 5,000 payments | [open](https://inrealmkate-ship-it.github.io/matchbook/?size=5000) |
 
 ## How it is built
 
 - Plain HTML, CSS and JavaScript, with no frameworks
-- [Spec first](specs/work-queue.md): layout, interactions, edge cases and states
+- Spec first: [work queue](specs/work-queue.md), [navigation](specs/navigation.md), [dashboard](specs/dashboard.md), [month-end close](specs/month-end-close.md)
 - [Design tokens](tokens.json) for color, type, spacing and corners, turned into CSS variables by a script
 - Published to GitHub Pages on every change to `main`
 

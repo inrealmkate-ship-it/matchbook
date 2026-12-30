@@ -1,5 +1,5 @@
 // Side menu, pages, table footer with pages and columns.
-app.page = ['invoices', 'clients', 'profile'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'queue';
+app.page = ['dashboard', 'month', 'invoices', 'clients', 'profile'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'queue';
 app.sheet = 1; // page of the payment table
 app.perPage = 25;
 const hiddenColumns = new Set();
@@ -78,13 +78,13 @@ render = () => {
   const queue = app.page === 'queue';
   $('.body').hidden = !queue;
   $('#page-view').hidden = queue;
-  const pages = { invoices: invoicesHtml, clients: clientsHtml, profile: profileHtml };
+  const pages = { dashboard: dashboardHtml, month: monthHtml, invoices: invoicesHtml, clients: clientsHtml, profile: profileHtml };
   $('#page-view').innerHTML = queue ? '' : pages[app.page]();
-  $('.client-box').hidden = !queue;
+  $('.client-box').hidden = !['queue', 'dashboard', 'month'].includes(app.page);
   $('.search').hidden = app.page === 'profile';
-  $('#search').placeholder = { invoices: 'Search invoice, client, customer, date', clients: 'Search clients' }[app.page] || 'Search payer, note, amount, invoice';
+  $('#search').placeholder = { invoices: 'Search invoice, client, customer, date', clients: 'Search clients', dashboard: 'Search payments, then press Enter', month: 'Search payments, then press Enter' }[app.page] || 'Search payer, note, amount, invoice';
   $('.me').innerHTML = `${avatarHtml('')}<span>${esc(profile.name)}</span>`;
-  const title = { queue: 'Work queue', invoices: 'Invoices', clients: 'Clients', profile: 'My profile' }[app.page];
+  const title = { queue: 'Work queue', dashboard: 'Dashboard', month: 'Month-end close', invoices: 'Invoices', clients: 'Clients', profile: 'My profile' }[app.page];
   $('#page-title').textContent = title;
   document.title = `Matchbook: ${title.toLowerCase()}`;
   document.querySelectorAll('[data-action="go"]').forEach((b) => b.setAttribute('aria-current', b.dataset.page === app.page ? 'page' : 'false'));

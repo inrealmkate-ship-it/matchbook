@@ -225,7 +225,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'invoice-search') $('#results').innerHTML = searchResults(e.target.value, app.everyone);
 });
 
-ACTIONS.reopen = () => dialog('Reopen this payment?', '<p>It moves back to To do. History records who reopened it.</p>', 'Reopen', () => {
+ACTIONS.reopen = () => dialog('Reopen this payment?', `<p>It moves back to To do. History records who reopened it.</p>${closedByYou[app.client] ? '<p>December is closed. This also reopens December.</p>' : ''}`, 'Reopen', () => {
   const p = payment(app.selected);
   change([p], (x) => {
     x.status = x.links.length ? 'suggested' : 'check';
